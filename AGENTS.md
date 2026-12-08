@@ -45,6 +45,7 @@ Install npm `12.2.3` with `npm install --global npm@12.2.3` if Node's bundled np
 
 ## Implementation guidance
 
+- For React refactors, follow `.github/skills/react/SKILL.md` and `.github/skills/css-modules/SKILL.md`; use `.github/skills/accessibility/SKILL.md` when changing interactive or informational UI.
 - Keep the quiz reducer and name matching independent of React, network access and storage.
 - Preserve the confirmed game rules in [the product spec](docs/specs/product.md). Add meaningful regression coverage when changing game behavior.
 - Keep player identity separate from lineup-specific shirt numbers, roles and pitch positions.
