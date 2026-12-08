@@ -1,0 +1,47 @@
+name: Quality checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Node 24 quality and browser checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: starting-xi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: starting-xi/package-lock.json
+      - name: Pin npm
+        run: npm install --global npm@12.2.3
+      - name: Verify pinned runtime and package manager
+        run: |
+          test "$(node --version)" = "v24.23.0"
+          test "$(npm --version)" = "12.2.3"
+      - run: npm ci
+      - run: npm run check:dependencies
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run build
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: starting-xi/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

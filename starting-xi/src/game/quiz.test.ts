@@ -7,7 +7,10 @@ import type { Round } from './quiz';
 const player = (id: string) => team.players.find((item) => item.id === id)!;
 
 function answer(state: Round, slotId: string, value: string): Round {
-  return reduceRound(team, reduceRound(team, state, { type: 'select', slotId }), { type: 'guess', value });
+  return reduceRound(team, reduceRound(team, state, { type: 'select', slotId }), {
+    type: 'guess',
+    value,
+  });
 }
 
 describe('fair name matching', () => {
@@ -26,7 +29,8 @@ describe('fair name matching', () => {
     expect(editDistance('ab', 'ba')).toBe(1);
   });
   it('rejects short fragments, first names, unrelated players and errors in short names', () => {
-    for (const guess of ['', '!!!', 'Fern', 'Bruno', 'Ronaldo']) expect(matchesPlayer(guess, player('fernandes'), team.players)).toBe(false);
+    for (const guess of ['', '!!!', 'Fern', 'Bruno', 'Ronaldo'])
+      expect(matchesPlayer(guess, player('fernandes'), team.players)).toBe(false);
     expect(matchesPlayer('Sha', player('shaw'), team.players)).toBe(false);
     expect(matchesPlayer('Shwa', player('shaw'), team.players)).toBe(false);
     expect(matchesPlayer('Shaw', player('shaw'), team.players)).toBe(true);
@@ -72,7 +76,8 @@ describe('round rules', () => {
   });
   it('allows a perfect round and restarts all state', () => {
     let round = createRound();
-    for (const slot of team.lineup) round = answer(round, slot.id, getPlayer(team, slot).aliases[0]);
+    for (const slot of team.lineup)
+      round = answer(round, slot.id, getPlayer(team, slot).aliases[0]);
     expect(scoreRound(round)).toBe(11);
     expect(round.ended).toBe(true);
     expect(round.mistakes).toBe(0);

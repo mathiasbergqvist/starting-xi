@@ -12,10 +12,18 @@ export interface Round {
   endReason: 'completed' | 'mistakes' | null;
   feedback: { kind: 'correct' | 'missed'; slotId: string } | null;
 }
-export type RoundAction = { type: 'select'; slotId: string } | { type: 'guess'; value: string } | { type: 'restart' };
+export type RoundAction =
+  { type: 'select'; slotId: string } | { type: 'guess'; value: string } | { type: 'restart' };
 
 export function createRound(): Round {
-  return { selectedId: null, answers: {}, mistakes: 0, ended: false, endReason: null, feedback: null };
+  return {
+    selectedId: null,
+    answers: {},
+    mistakes: 0,
+    ended: false,
+    endReason: null,
+    feedback: null,
+  };
 }
 
 export function reduceRound(team: TeamQuiz, state: Round, action: RoundAction): Round {
@@ -24,7 +32,13 @@ export function reduceRound(team: TeamQuiz, state: Round, action: RoundAction): 
     if (!team.lineup.some((slot) => slot.id === action.slotId)) return state;
     return { ...state, selectedId: action.slotId, feedback: null };
   }
-  if (state.ended || !state.selectedId || state.answers[state.selectedId] || !normalizeName(action.value)) return state;
+  if (
+    state.ended ||
+    !state.selectedId ||
+    state.answers[state.selectedId] ||
+    !normalizeName(action.value)
+  )
+    return state;
   const slot = team.lineup.find((item) => item.id === state.selectedId);
   if (!slot) return state;
   const correct = matchesPlayer(action.value, getPlayer(team, slot), team.players);

@@ -15,7 +15,7 @@ Inspect the working tree, Git remote and existing workflows before resuming a mi
 
 - Application and lockfile: `starting-xi/`.
 - Product and technical specifications: `docs/specs/`.
-- GitHub Actions belong at the repository root in `.github/workflows/` when introduced.
+- GitHub Actions live at the repository root in `.github/workflows/`.
 - Both the root and application `.npmrc` files are required and should be tracked. The dependency-source check reads both.
 
 ## Current implementation
@@ -26,17 +26,22 @@ Next.js App Router is a recommendation for milestone 2, not a confirmed or compl
 
 ## Commands
 
-Run inside `starting-xi/`:
+Use Node.js `24.23.0` and npm `12.2.3`. Run inside `starting-xi/`:
 
 ```sh
 npm ci
 npm run check:dependencies
+npm run format:check
+npm run lint
+npm run typecheck
 npm test
+npx playwright install chromium
+npm run test:e2e
 npm run build
 npm run dev
 ```
 
-Formatting, lint, standalone type-check and browser-test scripts are planned for milestone 1. Check `package.json` for what actually exists before invoking or documenting a command.
+Install npm `12.2.3` with `npm install --global npm@12.2.3` if Node's bundled npm differs. Playwright covers desktop and mobile Chromium. The GitHub Actions quality workflow runs the checks on pull requests and pushes to `main`.
 
 ## Implementation guidance
 

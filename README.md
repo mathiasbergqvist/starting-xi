@@ -2,7 +2,7 @@
 
 A football lineup quiz built with React, TypeScript and Vite. The application is in [`starting-xi/`](./starting-xi).
 
-See the [project plan](./PROJECT_PLAN.md) for milestones, completion criteria and open decisions. The next milestone is a personal GitHub repository with automated quality checks.
+See the [project plan](./PROJECT_PLAN.md) for milestones, completion criteria and open decisions. The personal GitHub repository is set up; Milestone 1 is adding its repeatable quality checks.
 
 ## Project context
 
@@ -10,7 +10,7 @@ See the [project plan](./PROJECT_PLAN.md) for milestones, completion criteria an
 - [Continue on a personal Mac](docs/CONTINUING.md): clone/setup steps, verification commands and a starter prompt for a fresh coding chat.
 - [AGENTS.md](AGENTS.md): the repository entry point for coding assistants.
 
-The personal GitHub repository is [mathiasbergqvist/starting-xi](https://github.com/mathiasbergqvist/starting-xi), with public visibility. The initial project is pushed on `main`, which tracks `origin/main`. Clone the entire repository; the root configuration and docs are part of the project.
+The personal GitHub repository is [mathiasbergqvist/starting-xi](https://github.com/mathiasbergqvist/starting-xi), with public visibility. Clone the entire repository; the root configuration and docs are part of the project.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints. `npm test` checks game rules and name matching; `npm run build` type-checks and creates the production site in `dist/`.
+Use Node.js `24.23.0` and npm `12.2.3` (the repository pins them in `.nvmrc` and `starting-xi/package.json`). Open the URL Vite prints. `npm test` checks game rules and name matching; `npm run test:e2e` runs the desktop and mobile Chromium flows; `npm run build` type-checks and creates the production site in `dist/`.
 
 ## Independent dependency installation
 
@@ -30,13 +30,21 @@ For a reproducible installation and verification:
 
 ```sh
 cd starting-xi
+node --version # v24.23.0
+npm install --global npm@12.2.3
+npm --version # 12.2.3
 npm ci
 npm run check:dependencies
+npm run format:check
+npm run lint
+npm run typecheck
 npm test
+npx playwright install chromium
+npm run test:e2e
 npm run build
 ```
 
-`check:dependencies` rejects non-public package sources, registry overrides and missing integrity hashes. It can be added to GitHub Actions when CI is introduced. The `legacy-peer-deps` setting works around an npm 11.5 optional-peer resolver issue and is applied consistently to local and CI installations.
+`check:dependencies` rejects non-public package sources, registry overrides and missing integrity hashes. The GitHub Actions quality workflow runs these same checks on pull requests and pushes to `main`. npm 12 resolves the lockfile without the former npm 11.5 `legacy-peer-deps` workaround.
 
 ## Playing
 
