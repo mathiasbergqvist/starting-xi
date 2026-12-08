@@ -27,25 +27,25 @@ The current application is in `starting-xi/`. It uses React, TypeScript, Vite an
 
 The [specification index](docs/specs/README.md) links the product, architecture, data and delivery requirements to these milestones. [AGENTS.md](AGENTS.md) gives coding assistants a repository-local entry point. Follow the [personal Mac continuation guide](docs/CONTINUING.md) when transferring the project.
 
-The initial repository has been pushed to the personal GitHub account; the user will continue on a personal Mac. Repository name `starting-xi` and public visibility are confirmed. Git is initialized locally on `main`, and `origin` is configured as `https://github.com/mathiasbergqvist/starting-xi.git`. Initial commit `23676bf` and its push to `origin/main` are verified. Personal Mac setup remains pending.
+The initial repository has been pushed to the personal GitHub account; the user will continue on a personal Mac. Repository name `starting-xi` and public visibility are confirmed. Git is initialized locally on `main`, and `origin` points to the personal `mathiasbergqvist/starting-xi` repository. Initial commit `23676bf` and its push to `origin/main` are verified. Personal Mac setup remains pending.
 
 ## Milestone 1 — Personal GitHub and CI
 
-Status: implementation complete locally; first remote CI verification is pending.
+Status: complete. The PR was merged, GitHub Actions passed, the `main` ruleset requires the quality check, and the `v0.1.0` tag points to the current `main` commit.
 
 - [x] Confirm repository name `starting-xi` and public visibility.
 - [x] Record personal owner `mathiasbergqvist` and configure `origin` as `https://github.com/mathiasbergqvist/starting-xi.git`.
 - [x] Initialize Git at the workspace root with branch `main`.
 - [x] Review the project files and preserve the working baseline in initial commit `23676bf`.
-- [ ] Create a version tag for the verified baseline.
+- [x] Create and push the `v0.1.0` tag for the verified baseline. Confirmed on 8 December 2026 to point to current `main` commit `b99a5c9`.
 - [x] Push the initial project to the personal repository on `main`. Application code is in `starting-xi/`; future workflows belong in the repository's `.github/workflows/` directory.
-- [x] Pin Node.js `24.23.0` and npm `12.2.3`; remove the npm 11.5 optional-peer workaround after a clean install with npm 12. Local install was verified; clean Linux verification remains pending the first CI run.
+- [x] Pin Node.js `24.23.0` and npm `12.2.3`; remove the npm 11.5 optional-peer workaround after a clean install with npm 12. Clean installs were verified locally and in GitHub Actions.
 - [x] Add Prettier, ESLint with React Hooks, JSX accessibility and security rules, and a standalone TypeScript check.
-- [x] Configure GitHub Actions for dependency-source checks, formatting, lint, type checking, unit tests, Playwright and production build on pull requests and pushes to `main`. The first remote run remains pending.
+- [x] Configure GitHub Actions for dependency-source checks, formatting, lint, type checking, unit tests, Playwright and production build on pull requests and pushes to `main`. The first remote run passed.
 - [x] Add deterministic Playwright coverage for a correct guess, three-mistake cutoff, final counts, restart and mobile answer-panel focus. Local desktop/mobile Chromium runs pass.
-- [ ] Use pull requests and configure required checks on `main` where supported by the selected GitHub plan.
+- [x] Merge the milestone work through a pull request and create a ruleset requiring the quality check on `main`.
 
-Done when: a clean checkout passes CI, a deliberately failing check makes the workflow fail, and the current game remains playable. Tests use controlled fixtures rather than live football API calls. Implementation and local verification are complete; remote CI, deliberate-failure verification and branch protection are still pending.
+Done when: a clean checkout passes CI, the quality check is required for changes to `main`, and the current game remains playable. Tests use controlled fixtures rather than live football API calls. The owner chose to rely on the successful CI run and required check instead of deliberately breaking the workflow to test its failure path.
 
 ## Milestone 2 — Framework and server foundation
 
