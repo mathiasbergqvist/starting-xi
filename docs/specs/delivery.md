@@ -46,12 +46,14 @@ Run on pull requests and pushes to `main`:
 
 1. Install the selected Node/npm versions and run `npm ci`.
 2. Check dependency sources and formatting.
-3. Lint TypeScript/React code, including Hooks and accessibility rules.
+3. Lint TypeScript/React code, including Hooks, accessibility and security rules.
 4. Type-check and run the domain tests.
 5. Build the production application.
 6. Run a small deterministic browser suite covering the core round flow and a mobile viewport.
 
 The workflow is implemented, but its first GitHub run and required branch-protection status check still need verification. Required checks must fail on errors; do not make a failing gate appear successful with unconditional success or ignored exit codes.
+
+ESLint includes `eslint-plugin-security`'s recommended flat config. Its rules report warnings for human review, as the plugin documents that its security heuristics can produce false positives.
 
 Use pull requests and configure required status checks on `main` where available for the repository's GitHub plan. Add dependency-update automation and retain useful failure logs/browser traces.
 

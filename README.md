@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Use Node.js `24.23.0` and npm `12.2.3` (the repository pins them in `.nvmrc` and `starting-xi/package.json`). Open the URL Vite prints. `npm test` checks game rules and name matching; `npm run test:e2e` runs the desktop and mobile Chromium flows; `npm run build` type-checks and creates the production site in `dist/`.
+Use Node.js `24.23.0` and npm `12.2.3` (the repository pins them in `.nvmrc` and `starting-xi/package.json`). Open the URL Vite prints. `npm run lint` checks React Hooks, accessibility and security rules. `npm test` checks game rules and name matching; `npm run test:e2e` runs the desktop and mobile Chromium flows; `npm run build` type-checks and creates the production site in `dist/`.
 
 ## Independent dependency installation
 

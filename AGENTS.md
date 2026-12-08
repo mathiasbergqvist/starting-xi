@@ -41,7 +41,7 @@ npm run build
 npm run dev
 ```
 
-Install npm `12.2.3` with `npm install --global npm@12.2.3` if Node's bundled npm differs. Playwright covers desktop and mobile Chromium. The GitHub Actions quality workflow runs the checks on pull requests and pushes to `main`.
+Install npm `12.2.3` with `npm install --global npm@12.2.3` if Node's bundled npm differs. ESLint includes React Hooks, accessibility and security rules. Playwright covers desktop and mobile Chromium. The GitHub Actions quality workflow runs the checks on pull requests and pushes to `main`.
 
 ## Implementation guidance
 

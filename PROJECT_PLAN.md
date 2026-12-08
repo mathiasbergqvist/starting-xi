@@ -40,7 +40,7 @@ Status: implementation complete locally; first remote CI verification is pending
 - [ ] Create a version tag for the verified baseline.
 - [x] Push the initial project to the personal repository on `main`. Application code is in `starting-xi/`; future workflows belong in the repository's `.github/workflows/` directory.
 - [x] Pin Node.js `24.23.0` and npm `12.2.3`; remove the npm 11.5 optional-peer workaround after a clean install with npm 12. Local install was verified; clean Linux verification remains pending the first CI run.
-- [x] Add Prettier, ESLint with React Hooks and JSX accessibility rules, and a standalone TypeScript check.
+- [x] Add Prettier, ESLint with React Hooks, JSX accessibility and security rules, and a standalone TypeScript check.
 - [x] Configure GitHub Actions for dependency-source checks, formatting, lint, type checking, unit tests, Playwright and production build on pull requests and pushes to `main`. The first remote run remains pending.
 - [x] Add deterministic Playwright coverage for a correct guess, three-mistake cutoff, final counts, restart and mobile answer-panel focus. Local desktop/mobile Chromium runs pass.
 - [ ] Use pull requests and configure required checks on `main` where supported by the selected GitHub plan.
