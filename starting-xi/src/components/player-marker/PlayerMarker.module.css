@@ -1,0 +1,186 @@
+.player-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 105px;
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 3px 0;
+  border-radius: 7px;
+  color: #fff;
+  transition:
+    background 0.15s,
+    filter 0.15s;
+  z-index: 1;
+}
+.player-marker:hover {
+  background: #e1f3ce19;
+}
+.player-marker.selected {
+  background: #f2f8e423;
+  outline: 1.5px solid #eef8dcb3;
+  box-shadow: 0 2px 12px #15351c24;
+}
+.player-marker:focus-visible {
+  outline: 3px solid #f2e38f;
+  outline-offset: 3px;
+}
+.shirt-wrap {
+  width: 49px;
+  height: 46px;
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 2px 2px #173f2540);
+  transition: transform 0.15s;
+}
+.player-marker:hover .shirt-wrap {
+  transform: translateY(-2px);
+}
+.marker-name {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin-top: 2px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px #2448313d;
+}
+.hidden-name {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+  font-weight: 500;
+  padding-left: 3px;
+}
+.marker-clues {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  margin-top: 3px;
+  line-height: 1;
+  min-height: 16px;
+}
+.marker-clues strong {
+  font-weight: 500;
+  color: #dcebd6;
+}
+.marker-clues > svg {
+  width: 18px;
+  height: 13px;
+  box-shadow: 0 1px 2px #15381c30;
+}
+.marker-state {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  bottom: 0;
+  right: -8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #36764f;
+}
+.marker-state.correct {
+  background: #e5f4d3;
+  color: #366336;
+}
+.marker-state.missed {
+  background: #fde7e6;
+  color: #bc3545;
+}
+.player-marker.missed .shirt-wrap > svg {
+  opacity: 0.68;
+}
+.player-marker.unattempted .shirt-wrap > svg {
+  filter: saturate(0.5);
+  opacity: 0.72;
+}
+.player-marker.correct .marker-name {
+  color: #f1ffdc;
+}
+.player-marker.missed .marker-name {
+  color: #ffe2e2;
+}
+.player-marker.unattempted .marker-name {
+  color: #d4dfd5;
+}
+@media (max-width: 1000px) {
+  .player-marker {
+    width: 85px;
+    min-height: 77px;
+  }
+  .shirt-wrap {
+    width: 43px;
+    height: 40px;
+  }
+  .marker-name {
+    font-size: 0.8125rem;
+  }
+  .marker-clues {
+    font-size: 0.6875rem;
+  }
+}
+@media (max-width: 760px) {
+  .player-marker {
+    width: 105px;
+    min-height: 85px;
+  }
+  .shirt-wrap {
+    width: 49px;
+    height: 46px;
+  }
+  .marker-name {
+    font-size: 0.875rem;
+  }
+  .marker-clues {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 520px) {
+  .player-marker {
+    width: 76px;
+    min-height: 75px;
+    padding: 2px 0;
+  }
+  .shirt-wrap {
+    width: 42px;
+    height: 40px;
+  }
+  .marker-name {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    max-width: 78px;
+    letter-spacing: -0.02em;
+  }
+  .hidden-name {
+    font-size: 0.6875rem;
+  }
+  .marker-clues {
+    font-size: 0.6875rem;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .marker-clues > svg {
+    width: 16px;
+    height: 12px;
+  }
+  .marker-state {
+    width: 17px;
+    height: 17px;
+    right: -5px;
+  }
+}
+.marker-name {
+  font-size: 0.875rem;
+}
+.marker-clues {
+  font-size: 0.875rem;
+}
+.marker-name {
+  max-width: 100%;
+}

@@ -1,0 +1,20 @@
+.modal-copy {
+  color: #74836b;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+@media (max-width: 520px) {
+  .modal-action-button {
+    padding-inline: 14px;
+    font-size: 0.8125rem;
+  }
+}
+.modal-copy {
+  font-size: 1rem;
+}

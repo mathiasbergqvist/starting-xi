@@ -1,0 +1,540 @@
+.play-triangle {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid currentColor;
+  margin-left: 4px;
+}
+.selection {
+  padding-top: 21px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  min-height: 402px;
+  gap: 40px;
+}
+.hero-copy {
+  padding-bottom: 10px;
+}
+.hero .hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #5e7d53;
+}
+.tiny-pitch {
+  display: inline-block;
+  width: 18px;
+  height: 13px;
+  border: 1.3px solid #719569;
+  position: relative;
+  border-radius: 2px;
+}
+.tiny-pitch:after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #719569;
+  border-radius: 50%;
+  top: 2.5px;
+  left: 5px;
+}
+.hero h1 {
+  font-size: clamp(2.75rem, 4.4vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: -0.058em;
+  line-height: 1.12;
+  margin: 18px 0;
+}
+.hero h1 > span {
+  color: #477846;
+}
+.hero-copy > p {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: #6b7873;
+}
+.hero-meta {
+  display: flex;
+  gap: 23px;
+  margin-top: 25px;
+  font-size: 0.75rem;
+  color: #5f7065;
+}
+.hero-meta > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hero-meta svg {
+  color: #618763;
+}
+.hero-art {
+  height: 332px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+.hero-art:before {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 280px;
+  background: radial-gradient(ellipse, #dcebd7 5%, #f5f7fa00 68%);
+}
+.mini-pitch {
+  height: 287px;
+  width: 322px;
+  border: 1px solid #c6d5c2;
+  border-radius: 12px;
+  background: repeating-linear-gradient(
+    0deg,
+    #e4eddf 0px,
+    #e4eddf 35px,
+    #dfead9 35px,
+    #dfead9 70px
+  );
+  transform: rotate(-10deg) skew(5deg);
+  box-shadow:
+    14px 20px 0 -2px #e3e9e3,
+    14px 20px 0 -1px #d5ded4,
+    20px 35px 38px -10px #284f3225;
+  position: relative;
+}
+.mini-pitch > svg {
+  color: #a0b499;
+  opacity: 0.6;
+}
+.mini-player {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 35px;
+  filter: drop-shadow(1px 3px 2px #23492b16);
+}
+.floating-tag {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  border: 1px solid #e0e7dd;
+  box-shadow: 0 5px 13px #23492b07;
+  border-radius: 8px;
+  padding: 13px 15px;
+  background: #fff;
+  font-size: 0.6875rem;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tag-check {
+  width: 22px;
+  height: 22px;
+  background: #eef5e9;
+  color: #5b8850;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.clubs-section {
+  padding-top: 15px;
+}
+.section-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 21px;
+}
+.section-title h2 {
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.collection-label {
+  font-size: 0.75rem;
+  color: #7a8881;
+  padding-bottom: 4px;
+}
+.team-card {
+  display: flex;
+  width: 100%;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #dfe6e1;
+  border-radius: 13px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 4px 10px #1d3d3103;
+  transition:
+    border 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.team-card:hover {
+  border-color: #adc2ac;
+  box-shadow: 0 6px 20px #21482f09;
+  transform: translateY(-2px);
+}
+.team-art {
+  width: 29%;
+  min-height: 228px;
+  flex-shrink: 0;
+  background: #f8e8e8;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.team-art:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f8eeee00 45%, #e8bac333 45%, #e8bac333 46%, #f8eeee00 46%);
+}
+.art-ring {
+  position: absolute;
+  border: 1px solid #e9ced1;
+  width: 200px;
+  height: 200px;
+  transform: rotate(30deg);
+  border-radius: 32px;
+}
+.art-ring.two {
+  width: 260px;
+  height: 260px;
+  border-color: #edd9dc;
+}
+.team-art > svg {
+  position: relative;
+  z-index: 1;
+  width: 91px;
+  height: 105px;
+  margin-top: -10px;
+}
+.team-art-label {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  color: #9c626b;
+  font-weight: 600;
+}
+.team-card-content {
+  padding: 25px 31px;
+  flex: 1;
+  min-width: 0;
+}
+.team-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.league-pill {
+  font-size: 0.5625rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+  background: #f0f4f0;
+  border: 1px solid #e5ebe4;
+  color: #54724b;
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+.card-country {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  color: #7b857e;
+}
+.card-country > svg {
+  width: 15px;
+  height: 11px;
+}
+.team-card h3 {
+  font-size: 1.625rem;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  margin-top: 13px;
+}
+.team-card p {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: #6f7c74;
+  margin-top: 8px;
+}
+.team-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+}
+.team-details {
+  font-size: 0.75rem;
+  color: #7b877e;
+  display: flex;
+  gap: 10px;
+}
+.team-card-action {
+  padding: 10px 16px;
+  min-height: 40px;
+  font-size: 0.75rem;
+}
+.how-strip {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-radius: 9px;
+  border: 1px solid #e2e8e3;
+  padding: 18px 20px;
+  font-size: 0.75rem;
+  color: #748075;
+}
+.how-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5e745c;
+  white-space: nowrap;
+}
+.how-title strong {
+  font-weight: 600;
+}
+.how-strip p {
+  line-height: 1.8;
+}
+.how-strip p strong {
+  font-weight: 500;
+  color: #4e6352;
+}
+.no-timer {
+  font-size: 0.6875rem;
+  margin-left: auto;
+  white-space: nowrap;
+  color: #78877b;
+}
+@media (min-width: 1500px) {
+  .selection {
+    padding-top: 40px;
+  }
+  .hero {
+    min-height: 420px;
+  }
+  .clubs-section {
+    padding-top: 27px;
+  }
+}
+@media (max-width: 1000px) {
+  .hero {
+    gap: 0;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .hero-art {
+    transform: scale(0.85);
+    transform-origin: right center;
+  }
+  .hero h1 {
+    font-size: 3.1rem;
+  }
+  .hero-meta {
+    gap: 13px;
+  }
+  .how-strip {
+    gap: 16px;
+  }
+  .no-timer {
+    display: none;
+  }
+  .team-card-content {
+    padding: 23px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    min-height: 375px;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 0;
+  }
+  .hero h1 {
+    font-size: 2.625rem;
+  }
+  .hero-copy > p {
+    font-size: 0.875rem;
+  }
+  .hero-art {
+    transform: scale(0.66);
+    transform-origin: left center;
+    width: 290px;
+    margin-right: -90px;
+  }
+  .hero-meta {
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 18px;
+  }
+  .hero .hero-eyebrow {
+    font-size: 0.5625rem;
+  }
+  .floating-tag {
+    display: none;
+  }
+  .team-art {
+    width: 27%;
+  }
+  .team-card h3 {
+    font-size: 1.375rem;
+  }
+  .team-card-content {
+    padding: 21px;
+  }
+  .team-card p {
+    font-size: 0.75rem;
+  }
+  .team-card-bottom {
+    gap: 10px;
+  }
+  .collection-label {
+    font-size: 0.6875rem;
+  }
+  .how-strip {
+    font-size: 0.6875rem;
+  }
+  .how-title {
+    font-size: 0.6875rem;
+  }
+  .selection {
+    overflow: hidden;
+  }
+}
+@media (max-width: 520px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 36px 0 31px;
+    position: relative;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 0;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    line-height: 1.12;
+    margin-top: 16px;
+  }
+  .hero-copy > p {
+    font-size: 0.875rem;
+    line-height: 1.85;
+    max-width: 320px;
+  }
+  .hero-art {
+    display: none;
+  }
+  .hero-meta {
+    flex-direction: row;
+    gap: 17px;
+    margin-top: 21px;
+    font-size: 0.6875rem;
+  }
+  .hero-meta svg {
+    width: 15px;
+  }
+  .hero .hero-eyebrow {
+    font-size: 0.625rem;
+  }
+  .section-title {
+    margin-bottom: 17px;
+  }
+  .section-title h2 {
+    font-size: 1.5rem;
+  }
+  .collection-label {
+    display: none;
+  }
+  .clubs-section {
+    padding-top: 7px;
+  }
+  .team-card {
+    flex-direction: column;
+  }
+  .team-art {
+    width: 100%;
+    min-height: 166px;
+  }
+  .team-art > svg {
+    width: 75px;
+    height: 87px;
+    margin-top: -6px;
+  }
+  .team-art-label {
+    bottom: 17px;
+  }
+  .art-ring {
+    height: 210px;
+    width: 210px;
+  }
+  .art-ring.two {
+    height: 280px;
+    width: 280px;
+  }
+  .team-card-content {
+    padding: 21px;
+  }
+  .team-card h3 {
+    font-size: 1.5rem;
+  }
+  .team-card p {
+    font-size: 0.8125rem;
+    margin-top: 9px;
+  }
+  .team-card-bottom {
+    margin-top: 19px;
+  }
+  .team-card-action {
+    font-size: 0.8125rem;
+  }
+  .league-pill {
+    font-size: 0.625rem;
+  }
+  .card-country {
+    font-size: 0.75rem;
+  }
+  .how-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 17px;
+  }
+  .how-title {
+    font-size: 0.8125rem;
+  }
+  .how-strip p {
+    font-size: 0.8125rem;
+  }
+  .how-strip p strong {
+    display: block;
+  }
+}
+.hero-copy > p {
+  font-size: 1rem;
+}
+.team-card-action {
+  font-size: 0.875rem;
+}
+.team-card p {
+  font-size: 1rem;
+}

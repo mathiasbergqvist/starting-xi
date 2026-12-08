@@ -1,0 +1,121 @@
+.round-status {
+  background: #fff;
+  border: 1px solid #e1e8e2;
+  border-radius: 11px;
+  padding: 21px;
+}
+.round-status-label {
+  font-size: 0.625rem;
+}
+.mistakes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 13px;
+}
+.life-icons {
+  display: flex;
+  gap: 5px;
+}
+.life {
+  width: 26px;
+  height: 27px;
+  border: 1px solid #e8ced2;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  background: #fceff0;
+  color: #b74654;
+}
+.life.used {
+  background: #f0f2f0;
+  color: #c6cec7;
+  border-color: #e4e8e4;
+}
+.mistakes > span {
+  font-size: 0.75rem;
+  color: #758073;
+  white-space: nowrap;
+}
+.mistakes > span strong {
+  color: #3e5545;
+  font-weight: 600;
+}
+.progress-track {
+  display: flex;
+  gap: 4px;
+  margin-top: 21px;
+}
+.progress-track > span {
+  height: 5px;
+  background: #e9eee7;
+  flex: 1;
+  border-radius: 2px;
+}
+.progress-track > span.correct {
+  background: #6f9959;
+}
+.progress-track > span.missed {
+  background: #cf7a83;
+}
+.progress-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.625rem;
+  color: #7e8b7d;
+  margin-top: 8px;
+}
+@media (max-width: 1000px) {
+  .round-status {
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .progress-caption {
+    gap: 7px;
+  }
+  .progress-caption > span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .round-status {
+    padding: 17px 19px;
+    position: relative;
+  }
+  .round-status-label {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .mistakes {
+    margin-top: 0;
+    position: absolute;
+    right: 19px;
+    top: 13px;
+    gap: 8px;
+  }
+  .life {
+    width: 23px;
+    height: 24px;
+  }
+  .life-icons {
+    gap: 4px;
+  }
+  .mistakes > span {
+    font-size: 0.6875rem;
+  }
+  .progress-track {
+    margin-top: 22px;
+    gap: 5px;
+  }
+  .progress-caption {
+    font-size: 0.625rem;
+  }
+  .progress-caption > span:last-child {
+    display: block;
+  }
+}
+.mistakes > span {
+  font-size: 0.875rem;
+}
