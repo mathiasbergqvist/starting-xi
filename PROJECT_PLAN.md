@@ -27,7 +27,7 @@ The current application is in `starting-xi/`. It uses React, TypeScript, Vite an
 
 The [specification index](docs/specs/README.md) links the product, architecture, data and delivery requirements to these milestones. [AGENTS.md](AGENTS.md) gives coding assistants a repository-local entry point. Follow the [personal Mac continuation guide](docs/CONTINUING.md) when transferring the project.
 
-The user will push the initial repository to their personal GitHub account and continue on a personal Mac. Repository name `starting-xi` and public visibility are confirmed. Git is initialized locally on `main`, and `origin` is configured as `https://github.com/mathiasbergqvist/starting-xi.git`. The initial commit, push and personal Mac setup remain pending.
+The initial repository has been pushed to the personal GitHub account; the user will continue on a personal Mac. Repository name `starting-xi` and public visibility are confirmed. Git is initialized locally on `main`, and `origin` is configured as `https://github.com/mathiasbergqvist/starting-xi.git`. Initial commit `23676bf` and its push to `origin/main` are verified. Personal Mac setup remains pending.
 
 ## Milestone 1 — Personal GitHub and CI
 
@@ -36,8 +36,9 @@ Status: next. Establish a repeatable way to change and verify the project.
 - [x] Confirm repository name `starting-xi` and public visibility.
 - [x] Record personal owner `mathiasbergqvist` and configure `origin` as `https://github.com/mathiasbergqvist/starting-xi.git`.
 - [x] Initialize Git at the workspace root with branch `main`.
-- [ ] Set the personal commit-author identity, review the files to be tracked, and preserve the working baseline with a commit and version tag.
-- [ ] Push to the personal repository. Keep application code in `starting-xi/` and workflows in the repository's `.github/workflows/` directory.
+- [x] Review the project files and preserve the working baseline in initial commit `23676bf`.
+- [ ] Create a version tag for the verified baseline.
+- [x] Push the initial project to the personal repository on `main`. Application code is in `starting-xi/`; future workflows belong in the repository's `.github/workflows/` directory.
 - [ ] Pin supported Node/npm versions and verify installation on a clean Linux runner. Review the current npm optional-peer workaround before carrying it forward.
 - [ ] Add formatting, ESLint with React Hooks/accessibility rules, and a standalone TypeScript check.
 - [ ] Run dependency-source checks, formatting, lint, type checking, unit tests and the production build in GitHub Actions on pull requests and pushes to `main`.
@@ -114,7 +115,7 @@ Done when: results survive reloads and deployments, rankings follow the document
 
 | Decision | Current proposal | Needed before |
 | --- | --- | --- |
-| Personal GitHub owner/URL | `mathiasbergqvist` / `https://github.com/mathiasbergqvist/starting-xi.git` — origin configured | Initial push pending |
+| Personal GitHub owner/URL | `mathiasbergqvist` / `https://github.com/mathiasbergqvist/starting-xi.git` — origin and initial push verified | Confirmed |
 | Repository name | `starting-xi` — confirmed | Confirmed |
 | Repository visibility | Public — confirmed | Confirmed |
 | Repository license | Not selected | Choosing a license |

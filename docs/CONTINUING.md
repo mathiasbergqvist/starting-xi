@@ -4,15 +4,15 @@ This guide transfers the project context with the code. Start with the [project 
 
 ## Before moving
 
-The user will push the full workspace to a public repository named `starting-xi` under their personal GitHub account. Include the root docs, `AGENTS.md`, `.gitignore`, both `.npmrc` files and the application lockfile. Keep generated dependencies, build output and local environment files out of the commit.
+The full workspace has been pushed to the public personal repository `mathiasbergqvist/starting-xi`. Include the root docs, `AGENTS.md`, `.gitignore`, both `.npmrc` files and the application lockfile. Keep generated dependencies, build output and local environment files out of the commit.
 
-Git is initialized at the workspace root on branch `main`. The local `origin` is `https://github.com/mathiasbergqvist/starting-xi.git`. Review the file list and personal GitHub account before the initial commit and push. The push and personal Mac setup remain pending.
+Git is initialized at the workspace root on branch `main`. The local `origin` is `https://github.com/mathiasbergqvist/starting-xi.git`. The initial commit `23676bf` and its push were verified on 8 December 2026. Personal Mac setup remains pending.
 
-Before the initial commit, set a personal author identity locally for this repository and review the files to be included:
+On the personal Mac, verify the existing commit-author identity and remote before making new commits:
 
 ```sh
-git config --local user.name "YOUR NAME"
-git config --local user.email "YOUR PERSONAL COMMIT EMAIL"
+git config user.name
+git config user.email
 git remote -v
 git status --short --untracked-files=all
 ```
@@ -21,7 +21,7 @@ git status --short --untracked-files=all
 
 Install Git and a current patched Node.js 24 LTS release with npm. Exact Node/npm pinning is part of milestone 1. Check the [supported Node.js releases](https://nodejs.org/en/about/previous-releases) when resuming later.
 
-After the initial push, clone the entire personal repository:
+Clone the entire personal repository:
 
 ```sh
 git clone https://github.com/mathiasbergqvist/starting-xi.git
@@ -44,7 +44,7 @@ The nine domain tests, dependency checks and production build last passed on the
 
 ## Resume milestone 1
 
-Once the repository is pushed and cloned, verify `origin` and mark the completed transfer items in the plan. Then implement the remaining milestone 1 work: runtime pinning, formatting, lint, explicit type checking, browser tests and GitHub Actions.
+Once the repository is cloned on the personal Mac, verify `origin`, run the checks and mark the completed transfer items in the plan. Then implement the remaining milestone 1 work: runtime pinning, formatting, lint, explicit type checking, browser tests and GitHub Actions.
 
 Next.js remains proposed for milestone 2. Vercel, the football API and persistence are later milestones. Resume from the actual repository state rather than treating them as already configured.
 

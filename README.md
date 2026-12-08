@@ -10,7 +10,7 @@ See the [project plan](./PROJECT_PLAN.md) for milestones, completion criteria an
 - [Continue on a personal Mac](docs/CONTINUING.md): clone/setup steps, verification commands and a starter prompt for a fresh coding chat.
 - [AGENTS.md](AGENTS.md): the repository entry point for coding assistants.
 
-The personal GitHub repository is [mathiasbergqvist/starting-xi](https://github.com/mathiasbergqvist/starting-xi), with public visibility. Local Git is initialized on `main` and `origin` is configured; the initial commit and push remain pending. Clone the entire repository; the root configuration and docs are part of the project.
+The personal GitHub repository is [mathiasbergqvist/starting-xi](https://github.com/mathiasbergqvist/starting-xi), with public visibility. The initial project is pushed on `main`, which tracks `origin/main`. Clone the entire repository; the root configuration and docs are part of the project.
 
 ## Run locally
 

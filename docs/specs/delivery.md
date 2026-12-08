@@ -6,7 +6,7 @@ Status: confirmed ownership constraints and planned requirements for [milestones
 
 - Repository name: `starting-xi` — confirmed.
 - Visibility: public — confirmed.
-- Owner: personal account `mathiasbergqvist`; configured origin `https://github.com/mathiasbergqvist/starting-xi.git`. The initial push remains pending.
+- Owner: personal account `mathiasbergqvist`; configured origin `https://github.com/mathiasbergqvist/starting-xi.git`. The initial push to `main` was verified on 8 December 2026.
 - Hosting: personal Vercel account, to be configured in milestone 3.
 - Dependencies: public npm only. The project must install without company accounts, registries, credentials, VPN configuration or a pre-existing package cache.
 
