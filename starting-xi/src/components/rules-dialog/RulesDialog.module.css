@@ -1,0 +1,47 @@
+.rules-content > p {
+  color: #74836b;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.rules-content ol {
+  padding-left: 21px;
+  margin: 22px 0;
+  font-size: 0.875rem;
+  color: #77866d;
+}
+.rules-content li {
+  padding-left: 6px;
+  line-height: 1.8;
+  margin-block: 13px;
+}
+.rules-content li::marker {
+  color: #829c6c;
+  font-weight: 600;
+}
+.rules-content strong {
+  color: #405938;
+  font-weight: 600;
+}
+.note {
+  display: flex;
+  gap: 10px;
+  padding: 13px;
+  background: #f6f8f1;
+  border: 1px solid #e7ecdd;
+  border-radius: 7px;
+  color: #849573;
+  margin-bottom: 23px;
+}
+.note p {
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+.note svg {
+  margin-top: 2px;
+}
+.rules-content > p {
+  font-size: 1rem;
+}
+.rules-content li {
+  font-size: 1rem;
+}

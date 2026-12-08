@@ -31,7 +31,7 @@ The initial repository has been pushed to the personal GitHub account; the user 
 
 ## Milestone 1 — Personal GitHub and CI
 
-Status: next. Establish a repeatable way to change and verify the project.
+Status: implementation complete locally; first remote CI verification is pending.
 
 - [x] Confirm repository name `starting-xi` and public visibility.
 - [x] Record personal owner `mathiasbergqvist` and configure `origin` as `https://github.com/mathiasbergqvist/starting-xi.git`.
@@ -39,13 +39,13 @@ Status: next. Establish a repeatable way to change and verify the project.
 - [x] Review the project files and preserve the working baseline in initial commit `23676bf`.
 - [ ] Create a version tag for the verified baseline.
 - [x] Push the initial project to the personal repository on `main`. Application code is in `starting-xi/`; future workflows belong in the repository's `.github/workflows/` directory.
-- [ ] Pin supported Node/npm versions and verify installation on a clean Linux runner. Review the current npm optional-peer workaround before carrying it forward.
-- [ ] Add formatting, ESLint with React Hooks/accessibility rules, and a standalone TypeScript check.
-- [ ] Run dependency-source checks, formatting, lint, type checking, unit tests and the production build in GitHub Actions on pull requests and pushes to `main`.
-- [ ] Add a deterministic browser test for selection, guesses, the third-mistake cutoff and restarting, including a mobile viewport.
+- [x] Pin Node.js `24.23.0` and npm `12.2.3`; remove the npm 11.5 optional-peer workaround after a clean install with npm 12. Local install was verified; clean Linux verification remains pending the first CI run.
+- [x] Add Prettier, ESLint with React Hooks, JSX accessibility and security rules, and a standalone TypeScript check.
+- [x] Configure GitHub Actions for dependency-source checks, formatting, lint, type checking, unit tests, Playwright and production build on pull requests and pushes to `main`. The first remote run remains pending.
+- [x] Add deterministic Playwright coverage for a correct guess, three-mistake cutoff, final counts, restart and mobile answer-panel focus. Local desktop/mobile Chromium runs pass.
 - [ ] Use pull requests and configure required checks on `main` where supported by the selected GitHub plan.
 
-Done when: a clean checkout passes CI, a deliberately failing check makes the workflow fail, and the current game remains playable. Tests use controlled fixtures rather than live football API calls.
+Done when: a clean checkout passes CI, a deliberately failing check makes the workflow fail, and the current game remains playable. Tests use controlled fixtures rather than live football API calls. Implementation and local verification are complete; remote CI, deliberate-failure verification and branch protection are still pending.
 
 ## Milestone 2 — Framework and server foundation
 

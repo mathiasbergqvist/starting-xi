@@ -4,9 +4,9 @@ This guide transfers the project context with the code. Start with the [project 
 
 ## Before moving
 
-The full workspace has been pushed to the public personal repository `mathiasbergqvist/starting-xi`. Include the root docs, `AGENTS.md`, `.gitignore`, both `.npmrc` files and the application lockfile. Keep generated dependencies, build output and local environment files out of the commit.
+The full workspace is in the public personal repository `mathiasbergqvist/starting-xi`. Include the root docs, `AGENTS.md`, `.gitignore`, both `.npmrc` files and the application lockfile. Keep generated dependencies, build output and local environment files out of the commit.
 
-Git is initialized at the workspace root on branch `main`. The local `origin` is `https://github.com/mathiasbergqvist/starting-xi.git`. The initial commit `23676bf` and its push were verified on 8 December 2026. Personal Mac setup remains pending.
+Git was initialized at the workspace root on `main`; the initial commit `23676bf` and its push were verified on 8 December 2026. The current checkout uses the personal SSH remote `git@github.com:mathiasbergqvist/starting-xi.git`, and `origin/main` resolves to `3edc356`. This milestone's feature branch is `milestone-1`.
 
 On the personal Mac, verify the existing commit-author identity and remote before making new commits:
 
@@ -19,7 +19,7 @@ git status --short --untracked-files=all
 
 ## On the personal Mac
 
-Install Git and a current patched Node.js 24 LTS release with npm. Exact Node/npm pinning is part of milestone 1. Check the [supported Node.js releases](https://nodejs.org/en/about/previous-releases) when resuming later.
+Install Git and Node.js `24.23.0` LTS. The repository pins this in `.nvmrc`; use npm `12.2.3`, which is pinned in the application `package.json` and CI workflow. npm 12 is installed explicitly because Node 24.23.0 bundles an earlier npm 11 release.
 
 Clone the entire personal repository:
 
@@ -30,21 +30,28 @@ git remote -v
 cd starting-xi
 node --version
 npm --version
+npm install --global npm@12.2.3
+npm --version
 npm config get registry
 npm ci
 npm run check:dependencies
+npm run format:check
+npm run lint
+npm run typecheck
 npm test
+npx playwright install chromium
+npm run test:e2e
 npm run build
 npm run dev
 ```
 
 The registry should be `https://registry.npmjs.org/`. Open the local URL printed by Vite. Try a correct guess, a wrong guess, the three-mistake cutoff and restarting. The current version needs no environment file or football API key. Google Fonts load when available; the interface has system-font fallbacks.
 
-The nine domain tests, dependency checks and production build last passed on the original machine on 8 December 2026. Run them again after cloning; a successful setup on the personal Mac has not yet been verified.
+The nine domain tests, dependency checks, formatting, lint, type-check, build, and desktop/mobile Chromium browser tests were verified locally on 8 December 2026. CI still needs its first GitHub run after the workflow is pushed.
 
 ## Resume milestone 1
 
-Once the repository is cloned on the personal Mac, verify `origin`, run the checks and mark the completed transfer items in the plan. Then implement the remaining milestone 1 work: runtime pinning, formatting, lint, explicit type checking, browser tests and GitHub Actions.
+Milestone 1's implementation is complete locally. Verify the feature branch and personal GitHub authentication, push the branch, open a pull request, and inspect its first CI run. The first remote run and required branch-protection check remain unverified.
 
 Next.js remains proposed for milestone 2. Vercel, the football API and persistence are later milestones. Resume from the actual repository state rather than treating them as already configured.
 

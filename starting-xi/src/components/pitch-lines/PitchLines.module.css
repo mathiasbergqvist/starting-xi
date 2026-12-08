@@ -1,0 +1,15 @@
+.pitch-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #d3e5ce;
+  opacity: 0.36;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .pitch-lines {
+    border-radius: 5px;
+    overflow: hidden;
+  }
+}

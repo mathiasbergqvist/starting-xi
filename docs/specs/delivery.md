@@ -14,18 +14,27 @@ Clone and transfer the entire repository. Application code remains in `starting-
 
 The `private: true` field in `starting-xi/package.json` prevents npm package publication. It is compatible with a public GitHub repository.
 
-## Current verification commands
+## Pinned toolchain and verification commands
+
+Use Node.js `24.23.0` LTS (pinned by the root `.nvmrc`) and npm `12.2.3` (pinned in `starting-xi/package.json` and installed explicitly in CI). Node 24.23.0 bundles npm 11; CI upgrades npm from public npm before checking the exact version. Both `.npmrc` files select `https://registry.npmjs.org/`. The prior `legacy-peer-deps=true` workaround was removed after testing the lockfile with npm 12.
+
+The app's formatting, lint, type-check, unit-test, browser-test and build commands are:
 
 Run from `starting-xi/`:
 
 ```sh
 npm ci
 npm run check:dependencies
+npm run format:check
+npm run lint
+npm run typecheck
 npm test
+npx playwright install chromium
+npm run test:e2e
 npm run build
 ```
 
-The source check requires both `.npmrc` files and validates public registry URLs and integrity metadata in the lockfile. Keep the lockfile tracked. `legacy-peer-deps=true` is a current workaround for npm 11.5's optional-peer resolution problem; use the committed configuration consistently and revisit it when pinning the runtime/toolchain.
+The source check requires both `.npmrc` files and validates public registry URLs and integrity metadata in the lockfile. Keep the lockfile tracked. The GitHub Actions workflow runs the checks on pull requests and pushes to `main` using the pinned toolchain and a Linux runner.
 
 Runtime pinning is pending milestone 1. A current patched Node.js 24 LTS release is a suitable handoff baseline for the existing toolchain; check supported releases when selecting the permanent Node/npm versions. See [Node.js releases](https://nodejs.org/en/about/previous-releases) and [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/).
 
@@ -37,12 +46,14 @@ Run on pull requests and pushes to `main`:
 
 1. Install the selected Node/npm versions and run `npm ci`.
 2. Check dependency sources and formatting.
-3. Lint TypeScript/React code, including Hooks and accessibility rules.
+3. Lint TypeScript/React code, including Hooks, accessibility and security rules.
 4. Type-check and run the domain tests.
 5. Build the production application.
 6. Run a small deterministic browser suite covering the core round flow and a mobile viewport.
 
-Formatting, lint, standalone type-check and browser-test scripts still need implementation. Choose their final names in milestone 1 and update the docs. Required checks must fail on errors; do not make a failing gate appear successful with unconditional success or ignored exit codes.
+The workflow is implemented, but its first GitHub run and required branch-protection status check still need verification. Required checks must fail on errors; do not make a failing gate appear successful with unconditional success or ignored exit codes.
+
+ESLint includes `eslint-plugin-security`'s recommended flat config. Its rules report warnings for human review, as the plugin documents that its security heuristics can produce false positives.
 
 Use pull requests and configure required status checks on `main` where available for the repository's GitHub plan. Add dependency-update automation and retain useful failure logs/browser traces.
 

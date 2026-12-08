@@ -1,0 +1,42 @@
+.modal {
+  border: 1px solid #dce4dc;
+  border-radius: 14px;
+  padding: 27px;
+  width: min(475px, calc(100% - 32px));
+  max-height: calc(100dvh - 40px);
+  box-shadow: 0 25px 100px #102b2940;
+  color: var(--ink);
+}
+.modal::backdrop {
+  background: #203b3559;
+  backdrop-filter: blur(4px);
+}
+.modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 19px;
+}
+.modal h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+.icon-button {
+  padding: 6px;
+  display: flex;
+  border-radius: 5px;
+  color: #80917a;
+}
+.icon-button:hover {
+  background: #f1f5ed;
+}
+@media (max-width: 520px) {
+  .modal {
+    padding: 22px;
+  }
+  .modal h2 {
+    font-size: 1.25rem;
+  }
+}
