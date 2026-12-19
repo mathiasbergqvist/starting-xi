@@ -1,5 +1,11 @@
 import type { Player } from '../data/teams';
 
+export interface MatchableAnswer {
+  id: string;
+  name: string;
+  aliases: string[];
+}
+
 export function normalizeName(name: string): string {
   return name
     .normalize('NFD')
@@ -36,6 +42,19 @@ export function acceptedNames(player: Player): string[] {
   return [player.name, ...player.aliases].map(normalizeName);
 }
 
+export function matchesAcceptedName(guess: string, answer: MatchableAnswer): boolean {
+  const normalized = normalizeName(guess);
+  if (!normalized) return false;
+  const aliases = [answer.name, ...answer.aliases].map(normalizeName);
+  if (aliases.includes(normalized)) return true;
+  return aliases.some((alias) => {
+    const tolerance = alias.length <= 4 ? 0 : alias.length <= 8 ? 1 : 2;
+    if (!tolerance || normalized.length < 4 || alias.startsWith(normalized)) return false;
+    if (Math.abs(normalized.length - alias.length) > tolerance) return false;
+    return editDistance(normalized, alias) <= tolerance;
+  });
+}
+
 export function matchesPlayer(guess: string, target: Player, squad: Player[]): boolean {
   const normalized = normalizeName(guess);
   if (!normalized) return false;
@@ -45,11 +64,5 @@ export function matchesPlayer(guess: string, target: Player, squad: Player[]): b
   // A real squadmate's name always remains a wrong answer at this position.
   if (squad.some((player) => player.id !== target.id && acceptedNames(player).includes(normalized)))
     return false;
-
-  return aliases.some((alias) => {
-    const tolerance = alias.length <= 4 ? 0 : alias.length <= 8 ? 1 : 2;
-    if (!tolerance || normalized.length < 4 || alias.startsWith(normalized)) return false;
-    if (Math.abs(normalized.length - alias.length) > tolerance) return false;
-    return editDistance(normalized, alias) <= tolerance;
-  });
+  return matchesAcceptedName(guess, target);
 }

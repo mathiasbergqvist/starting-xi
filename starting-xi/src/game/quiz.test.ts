@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { getPlayer, manchesterUnited as team } from '../data/teams';
-import { editDistance, matchesPlayer, normalizeName } from './matching';
+import { getPlayer, manchesterUnited as team, toPublicTeam } from '../data/teams';
+import { editDistance, matchesAcceptedName, matchesPlayer, normalizeName } from './matching';
 import { createRound, reduceRound, scoreRound } from './quiz';
 import type { Round } from './quiz';
 
+const targetIds = [...team.lineup.map((slot) => slot.id), 'manager', 'stadium'];
 const player = (id: string) => team.players.find((item) => item.id === id)!;
 
-function answer(state: Round, slotId: string, value: string): Round {
-  return reduceRound(team, reduceRound(team, state, { type: 'select', slotId }), {
-    type: 'guess',
-    value,
-  });
+function answer(state: Round, targetId: string, correct: boolean, answerName: string): Round {
+  const selected = reduceRound(state, { type: 'select', targetId }, targetIds);
+  return reduceRound(
+    selected,
+    { type: 'resolve', roundId: selected.roundId, targetId, correct, answerName },
+    targetIds,
+  );
 }
 
 describe('fair name matching', () => {
@@ -20,6 +23,7 @@ describe('fair name matching', () => {
     expect(matchesPlayer('de-ligt', player('de-ligt'), team.players)).toBe(true);
     expect(matchesPlayer('Lisandro Martinez', player('martinez'), team.players)).toBe(true);
   });
+
   it('should accept a missing letter or a transposition, with a bounded allowance', () => {
     expect(matchesPlayer('Fernades', player('fernandes'), team.players)).toBe(true);
     expect(matchesPlayer('Fernadnes', player('fernandes'), team.players)).toBe(true);
@@ -28,7 +32,8 @@ describe('fair name matching', () => {
     expect(matchesPlayer('Fexnaxdxx', player('fernandes'), team.players)).toBe(false);
     expect(editDistance('ab', 'ba')).toBe(1);
   });
-  it('should reject short fragments, first names, unrelated players and errors in short names', () => {
+
+  it('should reject short fragments, unrelated players and errors in short names', () => {
     for (const guess of ['', '!!!', 'Fern', 'Bruno', 'Ronaldo'])
       expect(matchesPlayer(guess, player('fernandes'), team.players)).toBe(false);
     expect(matchesPlayer('Sha', player('shaw'), team.players)).toBe(false);
@@ -36,61 +41,194 @@ describe('fair name matching', () => {
     expect(matchesPlayer('Shaw', player('shaw'), team.players)).toBe(true);
     expect(matchesPlayer('Cunha', player('baleba'), team.players)).toBe(false);
   });
+
+  it('should accept the manager and stadium records using their aliases', () => {
+    expect(
+      matchesAcceptedName('pochettino', {
+        id: 'manager',
+        name: team.manager.displayName,
+        aliases: team.manager.aliases,
+      }),
+    ).toBe(true);
+    expect(
+      matchesAcceptedName('Old Trafford', {
+        id: 'stadium',
+        name: team.stadium.displayName,
+        aliases: team.stadium.aliases,
+      }),
+    ).toBe(true);
+    expect(
+      matchesAcceptedName('Trafford', {
+        id: 'stadium',
+        name: team.stadium.displayName,
+        aliases: team.stadium.aliases,
+      }),
+    ).toBe(false);
+  });
 });
 
 describe('round rules', () => {
-  it('should score only the selected position and lock an incorrect answer', () => {
-    const missed = answer(createRound(), 'lb', 'Dalot');
+  it('should score only correct targets and lock a missed answer', () => {
+    const missed = answer(createRound(), 'lb', false, 'Luke Shaw');
     expect(missed.answers.lb).toBe('missed');
     expect(missed.mistakes).toBe(1);
     expect(scoreRound(missed)).toBe(0);
-    expect(reduceRound(team, missed, { type: 'guess', value: 'Shaw' })).toBe(missed);
-    expect(reduceRound(team, missed, { type: 'guess', value: 'Dalot' })).toBe(missed);
+    expect(
+      reduceRound(
+        missed,
+        {
+          type: 'resolve',
+          roundId: missed.roundId,
+          targetId: 'lb',
+          correct: true,
+          answerName: 'Luke Shaw',
+        },
+        targetIds,
+      ),
+    ).toBe(missed);
   });
-  it('should ignore blank submissions and guesses without a selected position', () => {
+
+  it('should ignore guesses without a selected target and invalid targets', () => {
     const initial = createRound();
-    expect(reduceRound(team, initial, { type: 'guess', value: 'Sesko' })).toBe(initial);
-    const selected = reduceRound(team, initial, { type: 'select', slotId: 'st' });
-    expect(reduceRound(team, selected, { type: 'guess', value: '   !!! ' })).toBe(selected);
-    expect(reduceRound(team, initial, { type: 'select', slotId: 'unknown' })).toBe(initial);
+    expect(
+      reduceRound(
+        initial,
+        {
+          type: 'resolve',
+          roundId: initial.roundId,
+          targetId: 'st',
+          correct: true,
+          answerName: 'Benjamin Šeško',
+        },
+        targetIds,
+      ),
+    ).toBe(initial);
+    expect(reduceRound(initial, { type: 'select', targetId: 'unknown' }, targetIds)).toBe(initial);
   });
-  it('should end on the third mistake and preserve unattempted positions', () => {
-    let round = answer(createRound(), 'st', 'Sesko');
-    for (const id of ['lb', 'lcb', 'rcb']) round = answer(round, id, 'wrong');
+
+  it('should end on the third mistake and leave the other targets unattempted', () => {
+    let round = answer(createRound(), 'st', true, 'Benjamin Šeško');
+    for (const targetId of ['lb', 'lcb']) round = answer(round, targetId, false, 'A player');
+    round = answer(round, 'manager', false, team.manager.displayName);
     expect(round.ended).toBe(true);
     expect(round.endReason).toBe('mistakes');
     expect(round.mistakes).toBe(3);
     expect(Object.keys(round.answers)).toHaveLength(4);
     expect(scoreRound(round)).toBe(1);
-    expect(answer(round, 'cam', 'Fernandes').answers.cam).toBeUndefined();
+    expect(
+      answer(round, 'stadium', true, team.stadium.displayName).answers.stadium,
+    ).toBeUndefined();
   });
-  it('should finish when all positions are resolved, including missed positions', () => {
+
+  it('should finish when all 13 targets are resolved', () => {
     let round = createRound();
-    for (const [index, slot] of team.lineup.entries()) {
-      round = answer(round, slot.id, index === 2 ? 'wrong' : getPlayer(team, slot).name);
-    }
+    for (const targetId of targetIds) round = answer(round, targetId, true, 'answer');
     expect(round.ended).toBe(true);
     expect(round.endReason).toBe('completed');
-    expect(scoreRound(round)).toBe(10);
-    expect(round.mistakes).toBe(1);
+    expect(scoreRound(round)).toBe(13);
+    expect(round.mistakes).toBe(0);
   });
+
+  it('should reveal unattempted answers without changing score or mistake count', () => {
+    let round = answer(createRound(), 'st', true, 'Benjamin Šeško');
+    for (const targetId of ['lb', 'lcb', 'manager'])
+      round = answer(round, targetId, false, 'Wrong');
+    const revealed = reduceRound(
+      round,
+      { type: 'reveal', roundId: round.roundId, answers: { stadium: team.stadium.displayName } },
+      targetIds,
+    );
+    expect(revealed.revealedAnswers.stadium).toBe(team.stadium.displayName);
+    expect(revealed.answers.stadium).toBeUndefined();
+    expect(scoreRound(revealed)).toBe(1);
+    expect(revealed.mistakes).toBe(3);
+  });
+
   it('should allow a perfect round and restart all state', () => {
     let round = createRound();
     for (const slot of team.lineup)
-      round = answer(round, slot.id, getPlayer(team, slot).aliases[0]);
-    expect(scoreRound(round)).toBe(11);
+      round = answer(round, slot.id, true, getPlayer(team, slot).name);
+    round = answer(round, 'manager', true, team.manager.displayName);
+    round = answer(round, 'stadium', true, team.stadium.displayName);
+    expect(scoreRound(round)).toBe(13);
     expect(round.ended).toBe(true);
     expect(round.mistakes).toBe(0);
-    expect(reduceRound(team, round, { type: 'restart' })).toEqual(createRound());
+    expect(reduceRound(round, { type: 'restart' }, targetIds)).toEqual(createRound(1));
+  });
+
+  it('should resolve a pending guess for its target when another target is selected', () => {
+    const selected = reduceRound(createRound(), { type: 'select', targetId: 'st' }, targetIds);
+    const changedSelection = reduceRound(selected, { type: 'select', targetId: 'lw' }, targetIds);
+    const resolved = reduceRound(
+      changedSelection,
+      {
+        type: 'resolve',
+        roundId: selected.roundId,
+        targetId: 'st',
+        correct: true,
+        answerName: 'Benjamin Šeško',
+      },
+      targetIds,
+    );
+
+    expect(resolved.answers.st).toBe('correct');
+    expect(resolved.selectedId).toBe('lw');
+  });
+
+  it('should ignore a pending guess from before a restart', () => {
+    const selected = reduceRound(createRound(), { type: 'select', targetId: 'st' }, targetIds);
+    const restarted = reduceRound(selected, { type: 'restart' }, targetIds);
+    const nextRound = reduceRound(restarted, { type: 'select', targetId: 'st' }, targetIds);
+    const staleResult = reduceRound(
+      nextRound,
+      {
+        type: 'resolve',
+        roundId: selected.roundId,
+        targetId: 'st',
+        correct: true,
+        answerName: 'Benjamin Šeško',
+      },
+      targetIds,
+    );
+
+    expect(staleResult).toBe(nextRound);
+    expect(staleResult.answers.st).toBeUndefined();
+  });
+
+  it('should ignore an old reveal and reject reveals during an active round', () => {
+    const active = createRound();
+    const activeReveal = reduceRound(
+      active,
+      { type: 'reveal', roundId: active.roundId, answers: { stadium: team.stadium.displayName } },
+      targetIds,
+    );
+    let ended = active;
+    for (const targetId of ['lb', 'lcb', 'manager'])
+      ended = answer(ended, targetId, false, 'Wrong');
+    const restarted = reduceRound(ended, { type: 'restart' }, targetIds);
+    const staleReveal = reduceRound(
+      restarted,
+      { type: 'reveal', roundId: ended.roundId, answers: { stadium: team.stadium.displayName } },
+      targetIds,
+    );
+
+    expect(activeReveal).toBe(active);
+    expect(staleReveal).toBe(restarted);
+    expect(staleReveal.revealedAnswers).toEqual({});
   });
 });
 
 describe('reviewed lineup integrity', () => {
-  it('should have eleven distinct players, shirt numbers and in-bounds positions', () => {
+  it('should have eleven distinct players and a complete set of 13 quiz targets', () => {
     expect(team.lineup).toHaveLength(11);
     expect(new Set(team.lineup.map((slot) => slot.playerId)).size).toBe(11);
     expect(new Set(team.lineup.map((slot) => slot.number)).size).toBe(11);
     expect(new Set(team.lineup.map((slot) => slot.id)).size).toBe(11);
+    expect(toPublicTeam(team).teamTargets.map((target) => target.id)).toEqual([
+      'manager',
+      'stadium',
+    ]);
+    expect(targetIds).toHaveLength(13);
     for (const slot of team.lineup) {
       expect(getPlayer(team, slot).nationality.length).toBeGreaterThan(0);
       expect(slot.x).toBeGreaterThan(0);

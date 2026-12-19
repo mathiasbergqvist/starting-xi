@@ -1,15 +1,15 @@
 # Starting XI specifications
 
-Status: handoff baseline, 8 December 2026.
+Status: project specifications updated for Milestone 2, 19 December 2026.
 
 The [project plan](../../PROJECT_PLAN.md) sets milestone order and tracks progress. These specifications capture the behavior and boundaries that future work must account for. The [continuation guide](../CONTINUING.md) explains how to resume on a personal Mac, and [AGENTS.md](../../AGENTS.md) provides the entry point for coding assistants.
 
-| Specification | Purpose | Related milestones |
-| --- | --- | --- |
-| [Product](product.md) | Game rules, spelling policy, UI expectations and acceptance cases | All milestones |
-| [Architecture](architecture.md) | Current structure, module responsibilities and proposed server boundaries | 2 and 6 |
-| [Data](data.md) | Lineup integrity, API imports, curation and snapshot behavior | 4 and 5 |
-| [Delivery](delivery.md) | Personal ownership, dependency independence, quality checks and deployment | 1 and 3 |
+| Specification                   | Purpose                                                                    | Related milestones |
+| ------------------------------- | -------------------------------------------------------------------------- | ------------------ |
+| [Product](product.md)           | Game rules, spelling policy, UI expectations and acceptance cases          | All milestones     |
+| [Architecture](architecture.md) | Current structure, module responsibilities and proposed server boundaries  | 2 and 6            |
+| [Data](data.md)                 | Lineup integrity, API imports, curation and snapshot behavior              | 4 and 5            |
+| [Delivery](delivery.md)         | Personal ownership, dependency independence, quality checks and deployment | 1 and 3            |
 
 ## How to use these files
 

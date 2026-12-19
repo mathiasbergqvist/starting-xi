@@ -3,7 +3,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { manchesterUnited as team } from '../../data/teams';
+import { manchesterUnited as team, toPublicTeam } from '../../data/teams';
 import { createRound } from '../../game/quiz';
 import { GameScreen } from './GameScreen';
 
@@ -16,6 +16,7 @@ describe('GameScreen', () => {
     render(
       <GameScreen
         round={createRound()}
+        team={toPublicTeam(team)}
         dispatch={vi.fn()}
         onHome={onHome}
         onRestart={vi.fn()}

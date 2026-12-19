@@ -11,12 +11,25 @@ afterEach(cleanup);
 describe('RoundStatus', () => {
   it('should report the resolved position count and mistakes remaining', () => {
     const slot = team.lineup[0];
-    const selected = reduceRound(team, createRound(), { type: 'select', slotId: slot.id });
-    const round = reduceRound(team, selected, { type: 'guess', value: 'wrong' });
-    render(<RoundStatus round={round} resolved={1} />);
+    const targetIds = [...team.lineup.map((item) => item.id), 'manager', 'stadium'];
+    const selected = reduceRound(createRound(), { type: 'select', targetId: slot.id }, targetIds);
+    const round = reduceRound(
+      selected,
+      {
+        type: 'resolve',
+        roundId: selected.roundId,
+        targetId: slot.id,
+        correct: false,
+        answerName: 'Player',
+      },
+      targetIds,
+    );
+    render(<RoundStatus round={round} resolved={1} targetIds={targetIds} />);
 
     expect(
-      screen.getByRole('progressbar', { name: 'Positions resolved' }).getAttribute('aria-valuenow'),
+      screen
+        .getByRole('progressbar', { name: 'Quiz targets resolved' })
+        .getAttribute('aria-valuenow'),
     ).toBe('1');
     expect(screen.getByLabelText('2 mistakes remaining')).toBeTruthy();
   });

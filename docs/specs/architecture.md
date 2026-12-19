@@ -1,55 +1,63 @@
 # Architecture specification
 
-Status: implemented baseline plus planned boundaries for [milestones 2 and 6](../../PROJECT_PLAN.md).
+Status: Next.js foundation implemented for [Milestones 2 and 6](../../PROJECT_PLAN.md).
 
 ## Current structure
 
-The application in `starting-xi/` is a React/TypeScript client rendered with `createRoot` and built by Vite. It uses hooks and a pure reducer for round state. All player records and answers are bundled in the client. Name hiding currently serves the casual quiz experience; it does not protect answers from inspecting the JavaScript.
+The app in `starting-xi/` uses Next.js App Router, React and TypeScript. `src/app/page.tsx` is a server component that loads a safe public team model and passes it to the interactive client. The complete fixture and accepted answer records are used by server-only data services. The client owns the casual round state and visual presentation.
 
-There are no Server Components, API routes, database, authentication or external football-data requests in the current implementation.
+There is no database, authentication, external football-data request or authoritative persisted round service. Reloading starts a fresh round.
 
-| Responsibility | Current code |
-| --- | --- |
-| Team selection, pitch interactions, answer entry and results | [App.tsx](../../starting-xi/src/App.tsx) |
-| SVG shirts, flags, pitch lines and monogram | [Visuals.tsx](../../starting-xi/src/components/Visuals.tsx) |
-| Name normalization and bounded matching | [matching.ts](../../starting-xi/src/game/matching.ts) |
-| Round transitions and scoring | [quiz.ts](../../starting-xi/src/game/quiz.ts) |
-| Domain types and Manchester United fixture | [teams.ts](../../starting-xi/src/data/teams.ts) |
-| Rule/matching/data tests | [quiz.test.ts](../../starting-xi/src/game/quiz.test.ts) |
-| Responsive styling | [styles.css](../../starting-xi/src/styles.css) |
+| Responsibility                                        | Current code                                                                                                                        |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Server-rendered page and metadata                     | [src/app/page.tsx](../../starting-xi/src/app/page.tsx), [layout.tsx](../../starting-xi/src/app/layout.tsx)                          |
+| Public clue, guess-check and answer-review routes     | [src/app/api/teams/[teamId]](../../starting-xi/src/app/api/teams)                                                                   |
+| Full Manchester United fixture and public DTO mapping | [teams.ts](../../starting-xi/src/data/teams.ts)                                                                                     |
+| Server-only data access and answer matching           | [service.ts](../../starting-xi/src/data/service.ts)                                                                                 |
+| Interactive team and round UI                         | [components/app/App.tsx](../../starting-xi/src/components/app/App.tsx), [game-screen](../../starting-xi/src/components/game-screen) |
+| Manager/stadium controls                              | [team-targets](../../starting-xi/src/components/team-targets)                                                                       |
+| Name normalization and bounded matching               | [matching.ts](../../starting-xi/src/game/matching.ts)                                                                               |
+| Client round transitions and scoring                  | [quiz.ts](../../starting-xi/src/game/quiz.ts)                                                                                       |
+| Co-located component tests and CSS Modules            | Each component directory under [components](../../starting-xi/src/components)                                                       |
+
+Vitest uses Vite as its React test transformer. Vite does not serve the application; development and production use Next.js. The browser suite starts Next.js on localhost.
 
 ## Boundaries to preserve
 
-- **Domain logic:** matching, round transitions and scoring remain deterministic and independent of React, network calls and storage. React dispatches actions and renders the result.
-- **Team data:** player identity and accepted names are separate from lineup-specific shirt number, role and pitch position.
-- **Provider integration:** map external responses into the project's domain model through a server-side adapter. UI components should not depend on a vendor's response format.
-- **Testing:** use controlled fixture data. API availability must not determine whether ordinary tests pass.
+- **Domain logic:** matching is deterministic and independent of React, network calls and storage. The client reducer only records a server-checked result and applies the shared mistake/score rules.
+- **Team data:** player identity and accepted names are separate from lineup-specific shirt number, role and pitch position. Manager and stadium answer records remain separate from player records.
+- **Public clues:** the page and `GET /api/teams/{teamId}` return lineup clues and two team-level prompts without canonical answer names, aliases or player IDs.
+- **Provider integration:** map external responses into the project's domain model through a server-side adapter. UI components should not depend on a vendor response format.
+- **Styling and tests:** retain local CSS Modules and place React component tests next to their component. Use deterministic fixture data.
 
-## Proposed server direction
+## Current route contracts
 
-Next.js App Router is recommended for milestone 2, but the framework decision remains open. Record the choice in the plan before migrating. Retaining Vite with a small API is still an option.
+| Route                             | Current behavior                                                                                                 |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `GET /api/teams/{teamId}`         | Return public team metadata, player clues and manager/stadium prompts. Unknown teams return 404.                 |
+| `POST /api/teams/{teamId}/guess`  | Accept `{ targetId, guess }`; return `{ correct, answerName }` for a known target. It does not keep round state. |
+| `POST /api/teams/{teamId}/reveal` | Accept `{ targetIds }`; return the requested canonical answers for end-of-round review.                          |
 
-The intended responsibilities are:
+These endpoints support a casual client-owned round. Requests are not bound to a round identity, and clients can call the routes directly. They do not prevent answer enumeration, forged scores or replay. No competitive result may rely on the client-reported score or current API behavior.
 
-| Layer | Planned responsibility |
-| --- | --- |
-| Server-rendered page/data layer | Load team metadata and reviewed quiz snapshots. |
-| Interactive client | Pitch selection, input, accessible feedback and presentation. |
-| Server services | Provider credentials, imports, validation, caching and later authoritative round handling. |
-| Persistent storage, when introduced | Reviewed snapshot revisions and/or completed round results as required by the chosen scope. |
+## Proposed authoritative round API
 
-Introduce this structure with fixture data first, preserving the existing UI and rules. The framework transition should be verified before coupling it to a live provider.
+Before adding a public leaderboard or accepting competitive scores, move round transitions to the server. A small contract to evaluate in the scoreboard milestone is:
+
+| Route                                | Proposed responsibility                                                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/rounds`                   | Create a server-owned round bound to a team snapshot and rules version; return an opaque round ID and public clues.         |
+| `POST /api/rounds/{roundId}/guesses` | Validate a selected target and guess against the round snapshot, apply mistake/lock rules once, and return public feedback. |
+| `GET /api/rounds/{roundId}`          | Return current public progress and results without answer records for unresolved targets.                                   |
+
+Exact session identity, persistence, retry protection, replay policy and expiry remain open until that milestone. Server code must validate inputs and never accept a browser-submitted score as proof of play.
 
 ## Data returned to the browser
 
-Before introducing protected answers or competitive scoring, define separate public clue and server answer records. Clues include a position identifier, role, number and nationality. Server answer records additionally hold player identity and accepted names.
+The `PublicTeamQuiz` shape contains team metadata, the eleven player clues and the manager/stadium prompts. It does not contain player IDs, display names or aliases. `AnswerRecord` keeps the canonical name, accepted forms, source and review date in the fixture. The `server-only` marker guards the data service from accidental client imports.
 
-Passing answer records as Client Component props or returning them in initial API responses exposes them to the browser. Using Server Components alone does not establish a protected answer boundary.
+The current guess and reveal routes return answer names in their responses. This is appropriate only for the casual non-competitive game and is not an authoritative secrecy boundary. If the product requires protected answers, rate limits and round state must be enforced on the server before publishing competitive play.
 
-## Competitive round handling
+## Deployment and runtime
 
-Planned for the [optional scoreboard milestone](../../PROJECT_PLAN.md). The server must determine a round's snapshot, submitted guesses, locked positions, mistakes and final score. Do not trust a browser-submitted score as proof of play.
-
-Handle retries without charging twice, reject updates to finished/locked positions, and define the replay/ranking policy before publishing scores. Persist durable records in the chosen storage service rather than relying on a process surviving a deployment.
-
-Still open: endpoint shapes, round/session identity, storage technology, guest versus signed-in users, and the exact point at which casual round handling moves to the server.
+Use the Node.js server output of Next.js for full route-handler support. Static export is not the selected architecture because it cannot run these server routes. Vercel setup and deployment checks are Milestone 3. Provider credentials and API integrations remain out of scope until the data-provider milestone.

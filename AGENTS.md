@@ -20,13 +20,15 @@ Inspect the working tree, Git remote and existing workflows before resuming a mi
 
 ## Current implementation
 
-React, TypeScript, Vite and Vitest. Rendering and game state run in the browser. Manchester United is the only implemented team, using bundled fixture data. There is no implemented backend, football API, database or scoreboard.
+Next.js App Router, React, TypeScript, CSS Modules and Vitest. Vitest uses Vite as its test transformer; Next.js serves the app and route handlers. Manchester United is the only implemented team, using fixture data. The page returns public clues, while a server-only service checks guesses. The casual round and score remain client-owned and are not authoritative. No football API, database, accounts or scoreboard are implemented.
 
-Next.js App Router is a recommendation for milestone 2, not a confirmed or completed migration. The API provider, persistent storage, identity and leaderboard rules remain open decisions.
+Next.js App Router and the manager/stadium quiz rules were selected for milestone 2. The API provider, persistent storage, identity and leaderboard rules remain open decisions.
 
 ## Commands
 
-Use Node.js `24.23.0` and npm `12.2.3`. Run inside `starting-xi/`:
+Use Node.js `26.15.1` and npm `12.2.3`. Run inside `starting-xi/`:
+
+Select Node `26.15.1` with your version manager first (`nvm use 26.15.1` when using nvm).
 
 ```sh
 npm ci
@@ -49,6 +51,7 @@ Install npm `12.2.3` with `npm install --global npm@12.2.3` if Node's bundled np
 - Keep the quiz reducer and name matching independent of React, network access and storage.
 - Preserve the confirmed game rules in [the product spec](docs/specs/product.md). Add meaningful regression coverage when changing game behavior.
 - Keep player identity separate from lineup-specific shirt numbers, roles and pitch positions.
+- Keep full answer records in server-only code. Pass only public clue DTOs to Client Components. Current guess/reveal routes support casual play and do not provide competitive score integrity.
 - Keep future provider-specific response shapes behind a data adapter. Use deterministic fixtures in tests.
 - Retain the public-npm configuration and dependency-source check. Avoid machine-specific paths, registry credentials and corporate services in project files.
 - Future API secrets belong on the server. Competitive score validation must be authoritative on the server before publishing a leaderboard.

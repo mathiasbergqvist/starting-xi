@@ -19,6 +19,13 @@ export interface LineupSlot {
   y: number;
 }
 
+export interface AnswerRecord {
+  displayName: string;
+  aliases: string[];
+  source: { label: string; url: string };
+  reviewedAt: string;
+}
+
 export interface TeamQuiz {
   id: string;
   name: string;
@@ -31,6 +38,41 @@ export interface TeamQuiz {
   sources: { label: string; url: string }[];
   players: Player[];
   lineup: LineupSlot[];
+  manager: AnswerRecord;
+  stadium: AnswerRecord;
+}
+
+export interface PublicLineupTarget {
+  id: string;
+  kind: 'player';
+  number: number;
+  role: string;
+  roleName: string;
+  x: number;
+  y: number;
+  nationality: string;
+  country: CountryCode;
+}
+
+export interface PublicTeamTarget {
+  id: 'manager' | 'stadium';
+  kind: 'manager' | 'stadium';
+  label: string;
+  prompt: string;
+}
+
+export interface PublicTeamQuiz {
+  id: string;
+  name: string;
+  shortName: string;
+  league: string;
+  country: string;
+  formation: string;
+  reviewedAt: string;
+  selectionNote: string;
+  sources: { label: string; url: string }[];
+  lineup: PublicLineupTarget[];
+  teamTargets: PublicTeamTarget[];
 }
 
 // Squad membership, numbers and sporting nationalities were checked against
@@ -143,6 +185,24 @@ export const manchesterUnited: TeamQuiz = {
       country: 'SI',
     },
   ],
+  manager: {
+    displayName: 'Mauricio Pochettino',
+    aliases: ['Pochettino'],
+    source: {
+      label: 'Mauricio Pochettino, head coach',
+      url: 'https://www.manutd.com/en/news/mauricio-pochettino-press-conference-after-crystal-palace-13-dec-2026',
+    },
+    reviewedAt: '2026-12-19',
+  },
+  stadium: {
+    displayName: 'Old Trafford',
+    aliases: [],
+    source: {
+      label: 'Visiting supporters guide',
+      url: 'https://www.manutd.com/en/club/visit-old-trafford/visiting-supporters-guide',
+    },
+    reviewedAt: '2026-12-19',
+  },
   lineup: [
     { id: 'st', playerId: 'sesko', number: 30, role: 'ST', roleName: 'Striker', x: 50, y: 11 },
     { id: 'lw', playerId: 'cunha', number: 10, role: 'LW', roleName: 'Left winger', x: 20, y: 30 },
@@ -207,6 +267,48 @@ export const manchesterUnited: TeamQuiz = {
 };
 
 export const teams: TeamQuiz[] = [manchesterUnited];
+
+export function toPublicTeam(team: TeamQuiz): PublicTeamQuiz {
+  return {
+    id: team.id,
+    name: team.name,
+    shortName: team.shortName,
+    league: team.league,
+    country: team.country,
+    formation: team.formation,
+    reviewedAt: team.reviewedAt,
+    selectionNote: team.selectionNote,
+    sources: team.sources,
+    lineup: team.lineup.map((slot) => {
+      const player = getPlayer(team, slot);
+      return {
+        id: slot.id,
+        kind: 'player',
+        number: slot.number,
+        role: slot.role,
+        roleName: slot.roleName,
+        x: slot.x,
+        y: slot.y,
+        nationality: player.nationality,
+        country: player.country,
+      };
+    }),
+    teamTargets: [
+      {
+        id: 'manager',
+        kind: 'manager',
+        label: 'Manager',
+        prompt: 'Who is Manchester United’s current head coach?',
+      },
+      {
+        id: 'stadium',
+        kind: 'stadium',
+        label: 'Home stadium',
+        prompt: 'What is Manchester United’s home stadium?',
+      },
+    ],
+  };
+}
 
 export function getPlayer(team: TeamQuiz, slot: LineupSlot): Player {
   const player = team.players.find((item) => item.id === slot.playerId);

@@ -14,7 +14,7 @@ export function RestartDialog({ onClose, onRestart }: RestartDialogProps) {
   return (
     <Modal title="Start a fresh round?" onClose={onClose}>
       <p className={localClass(styles, 'modal-copy')}>
-        Your current score will reset and all eleven names will be hidden again.
+        Your score will reset and all thirteen quiz targets will be hidden again.
       </p>
       <div className={localClass(styles, 'modal-actions')}>
         <button

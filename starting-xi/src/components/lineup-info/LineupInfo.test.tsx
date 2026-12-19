@@ -3,7 +3,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
-import { manchesterUnited as team } from '../../data/teams';
+import { manchesterUnited as team, toPublicTeam } from '../../data/teams';
 import { LineupInfo } from './LineupInfo';
 
 afterEach(cleanup);
@@ -11,7 +11,7 @@ afterEach(cleanup);
 describe('LineupInfo', () => {
   it('should reveal lineup notes and source links when expanded', async () => {
     const user = userEvent.setup();
-    render(<LineupInfo />);
+    render(<LineupInfo team={toPublicTeam(team)} />);
 
     await user.click(screen.getByText('About this lineup'));
 

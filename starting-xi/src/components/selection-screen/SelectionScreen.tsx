@@ -1,5 +1,5 @@
 import { ClubBadge, Flag, Icon, PitchLines, Shirt } from '../visuals';
-import { manchesterUnited as team } from '../../data/teams';
+import type { PublicTeamQuiz } from '../../data/teams';
 
 import componentStyles from './SelectionScreen.module.css';
 import sharedStyles from '../../styles/shared.module.css';
@@ -7,6 +7,7 @@ import { localClass } from '../../styles/localClass';
 
 const styles = { ...sharedStyles, ...componentStyles };
 type SelectionScreenProps = {
+  team: PublicTeamQuiz;
   onPlay: () => void;
   inProgress: boolean;
 };
@@ -50,7 +51,7 @@ function MiniPitch() {
   );
 }
 
-export function SelectionScreen({ onPlay, inProgress }: SelectionScreenProps) {
+export function SelectionScreen({ team, onPlay, inProgress }: SelectionScreenProps) {
   return (
     <main className={localClass(styles, 'selection page-width')}>
       <section className={localClass(styles, 'hero')}>
@@ -64,13 +65,13 @@ export function SelectionScreen({ onPlay, inProgress }: SelectionScreenProps) {
             Name the <span>eleven.</span>
           </h1>
           <p>
-            A shirt number. A nationality. A spot on the pitch.
-            <br className={localClass(styles, 'desktop-break')} /> Can you put a name to every
-            player?
+            Shirt numbers, nationalities and club clues.
+            <br className={localClass(styles, 'desktop-break')} /> Can you name the players, manager
+            and home ground?
           </p>
           <div className={localClass(styles, 'hero-meta')}>
             <span>
-              <Icon name="target" size={17} /> 11 players to name
+              <Icon name="target" size={17} /> 13 targets to name
             </span>
             <span>
               <Icon name="shield" size={17} /> 3 mistakes to spare
@@ -110,7 +111,7 @@ export function SelectionScreen({ onPlay, inProgress }: SelectionScreenProps) {
             <div className={localClass(styles, 'team-card-bottom')}>
               <span className={localClass(styles, 'team-details')}>
                 {team.formation}
-                <span>·</span>11 players
+                <span>·</span>13 targets
               </span>
               <span className={localClass(styles, 'button primary team-card-action')}>
                 {inProgress ? 'Continue round' : 'Play this team'}
@@ -126,7 +127,8 @@ export function SelectionScreen({ onPlay, inProgress }: SelectionScreenProps) {
           <strong>A little match prep</strong>
         </div>
         <p>
-          Click a shirt. Guess the player. <strong>Three wrong answers and it’s full time.</strong>
+          Pick a player, manager or stadium.{' '}
+          <strong>Three wrong answers and it’s full time.</strong>
         </p>
         <span className={localClass(styles, 'no-timer')}>No timer. Trust your football brain.</span>
       </section>

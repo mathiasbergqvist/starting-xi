@@ -1,4 +1,3 @@
-import { manchesterUnited as team } from '../../data/teams';
 import { scoreRound } from '../../game/quiz';
 import type { Round } from '../../game/quiz';
 import { Icon } from '../visuals';
@@ -11,22 +10,24 @@ const styles = { ...sharedStyles, ...componentStyles };
 type ResultsCardProps = {
   round: Round;
   onRestart: () => void;
+  totalTargets: number;
 };
 
-export function ResultsCard({ round, onRestart }: ResultsCardProps) {
+export function ResultsCard({ round, onRestart, totalTargets }: ResultsCardProps) {
   const score = scoreRound(round);
-  const unattempted = team.lineup.length - Object.keys(round.answers).length;
+  const perfect = score === totalTargets;
+  const unattempted = totalTargets - Object.keys(round.answers).length;
 
   return (
     <section className={localClass(styles, 'results-card')} aria-labelledby="results-heading">
-      <div className={localClass(styles, `result-emblem ${score === 11 ? 'perfect' : ''}`)}>
+      <div className={localClass(styles, `result-emblem ${perfect ? 'perfect' : ''}`)}>
         <Icon name="trophy" size={30} />
       </div>
       <span className={localClass(styles, 'eyebrow muted results-eyebrow')}>
-        {score === 11 ? 'A PERFECT ELEVEN' : 'FULL TIME'}
+        {perfect ? 'A PERFECT ROUND' : 'FULL TIME'}
       </span>
       <h2 id="results-heading">
-        {score === 11
+        {perfect
           ? 'You know your United.'
           : score >= 8
             ? 'You know your football.'
@@ -36,14 +37,14 @@ export function ResultsCard({ round, onRestart }: ResultsCardProps) {
       </h2>
       <div className={localClass(styles, 'final-score')}>
         {score}
-        <span>/ 11</span>
+        <span>/ {totalTargets}</span>
       </div>
       <p>
         {round.endReason === 'mistakes'
           ? 'Three mistakes. The final whistle.'
-          : 'Every position resolved.'}
+          : 'Every target resolved.'}
         <br />
-        Your full lineup is on the pitch.
+        Your answers are ready to review.
       </p>
       <div className={localClass(styles, 'result-stats')}>
         <span>

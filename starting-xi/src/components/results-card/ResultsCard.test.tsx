@@ -14,11 +14,22 @@ describe('ResultsCard', () => {
     const user = userEvent.setup();
     const onRestart = vi.fn();
     let round = createRound();
+    const targetIds = [...team.lineup.map((slot) => slot.id), 'manager', 'stadium'];
     for (const slot of team.lineup.slice(0, 3)) {
-      round = reduceRound(team, round, { type: 'select', slotId: slot.id });
-      round = reduceRound(team, round, { type: 'guess', value: 'wrong' });
+      round = reduceRound(round, { type: 'select', targetId: slot.id }, targetIds);
+      round = reduceRound(
+        round,
+        {
+          type: 'resolve',
+          roundId: round.roundId,
+          targetId: slot.id,
+          correct: false,
+          answerName: 'Player',
+        },
+        targetIds,
+      );
     }
-    render(<ResultsCard round={round} onRestart={onRestart} />);
+    render(<ResultsCard round={round} onRestart={onRestart} totalTargets={targetIds.length} />);
 
     expect(screen.getByRole('heading', { name: 'There’s always next match.' })).toBeTruthy();
     expect(screen.getByText('Three mistakes. The final whistle.', { exact: false })).toBeTruthy();

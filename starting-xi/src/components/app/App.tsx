@@ -1,5 +1,7 @@
+'use client';
+
 import { useReducer, useState } from 'react';
-import { manchesterUnited as team } from '../../data/teams';
+import type { PublicTeamQuiz } from '../../data/teams';
 import { createRound, reduceRound } from '../../game/quiz';
 import type { Round, RoundAction } from '../../game/quiz';
 import { GameScreen } from '../game-screen';
@@ -10,11 +12,15 @@ import { SelectionScreen } from '../selection-screen';
 import componentStyles from './App.module.css';
 import { localClass } from '../../styles/localClass';
 
-export default function App() {
+export default function App({ team }: { team: PublicTeamQuiz }) {
   const [screen, setScreen] = useState<'selection' | 'game'>('selection');
   const [dialog, setDialog] = useState<'rules' | 'restart' | null>(null);
   const [round, dispatch] = useReducer(
-    (state: Round, action: RoundAction) => reduceRound(team, state, action),
+    (state: Round, action: RoundAction) =>
+      reduceRound(state, action, [
+        ...team.lineup.map((target) => target.id),
+        ...team.teamTargets.map((target) => target.id),
+      ]),
     undefined,
     createRound,
   );
@@ -45,10 +51,11 @@ export default function App() {
     <div className={localClass(componentStyles, 'app')}>
       <AppShell onHome={goHome} onShowRules={() => setDialog('rules')}>
         {screen === 'selection' ? (
-          <SelectionScreen onPlay={play} inProgress={resolved > 0 && !round.ended} />
+          <SelectionScreen team={team} onPlay={play} inProgress={resolved > 0 && !round.ended} />
         ) : (
           <GameScreen
             round={round}
+            team={team}
             dispatch={dispatch}
             onHome={goHome}
             onRestart={restart}
