@@ -15,7 +15,13 @@ describe('RoundStatus', () => {
     const selected = reduceRound(createRound(), { type: 'select', targetId: slot.id }, targetIds);
     const round = reduceRound(
       selected,
-      { type: 'resolve', targetId: slot.id, correct: false, answerName: 'Player' },
+      {
+        type: 'resolve',
+        roundId: selected.roundId,
+        targetId: slot.id,
+        correct: false,
+        answerName: 'Player',
+      },
       targetIds,
     );
     render(<RoundStatus round={round} resolved={1} targetIds={targetIds} />);

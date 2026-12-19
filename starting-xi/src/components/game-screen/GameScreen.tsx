@@ -42,7 +42,7 @@ export function GameScreen({
     ...team.teamTargets.map((target) => target.id),
   ];
   const remainingTargetIds = targetIds.filter((targetId) => !round.answers[targetId]);
-  const revealRequestKey = `${team.id}:${remainingTargetIds.join(',')}`;
+  const revealRequestKey = `${round.roundId}:${team.id}:${remainingTargetIds.join(',')}`;
   const revealRequest = useRef('');
   const [revealErrorKey, setRevealErrorKey] = useState('');
 
@@ -71,10 +71,22 @@ export function GameScreen({
           Object.values(answers).some((answer) => typeof answer !== 'string')
         )
           throw new Error('Invalid reveal response');
-        dispatch({ type: 'reveal', answers: answers as Record<string, string> });
+        dispatch({
+          type: 'reveal',
+          roundId: round.roundId,
+          answers: answers as Record<string, string>,
+        });
       })
       .catch(() => setRevealErrorKey(revealRequestKey));
-  }, [dispatch, round.ended, round.answers, remainingTargetIds, revealRequestKey, team.id]);
+  }, [
+    dispatch,
+    round.roundId,
+    round.ended,
+    round.answers,
+    remainingTargetIds,
+    revealRequestKey,
+    team.id,
+  ]);
 
   const liveMessage = round.ended
     ? `Full time. ${score} of ${targetIds.length} correct. ${round.mistakes} missed. ${targetIds.length - resolved} unattempted.${revealErrorKey === revealRequestKey ? ' Some answers could not be loaded.' : ''}`

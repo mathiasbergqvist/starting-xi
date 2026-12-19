@@ -33,6 +33,7 @@ describe('AnswerPanel', () => {
 
     expect(dispatch).toHaveBeenCalledWith({
       type: 'resolve',
+      roundId: round.roundId,
       targetId: 'st',
       correct: true,
       answerName: 'Benjamin Šeško',

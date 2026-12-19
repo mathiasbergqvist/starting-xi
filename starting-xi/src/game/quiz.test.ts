@@ -9,7 +9,11 @@ const player = (id: string) => team.players.find((item) => item.id === id)!;
 
 function answer(state: Round, targetId: string, correct: boolean, answerName: string): Round {
   const selected = reduceRound(state, { type: 'select', targetId }, targetIds);
-  return reduceRound(selected, { type: 'resolve', targetId, correct, answerName }, targetIds);
+  return reduceRound(
+    selected,
+    { type: 'resolve', roundId: selected.roundId, targetId, correct, answerName },
+    targetIds,
+  );
 }
 
 describe('fair name matching', () => {
@@ -72,7 +76,13 @@ describe('round rules', () => {
     expect(
       reduceRound(
         missed,
-        { type: 'resolve', targetId: 'lb', correct: true, answerName: 'Luke Shaw' },
+        {
+          type: 'resolve',
+          roundId: missed.roundId,
+          targetId: 'lb',
+          correct: true,
+          answerName: 'Luke Shaw',
+        },
         targetIds,
       ),
     ).toBe(missed);
@@ -83,7 +93,13 @@ describe('round rules', () => {
     expect(
       reduceRound(
         initial,
-        { type: 'resolve', targetId: 'st', correct: true, answerName: 'Benjamin Šeško' },
+        {
+          type: 'resolve',
+          roundId: initial.roundId,
+          targetId: 'st',
+          correct: true,
+          answerName: 'Benjamin Šeško',
+        },
         targetIds,
       ),
     ).toBe(initial);
@@ -114,16 +130,18 @@ describe('round rules', () => {
   });
 
   it('should reveal unattempted answers without changing score or mistake count', () => {
-    const round = answer(createRound(), 'manager', true, team.manager.displayName);
+    let round = answer(createRound(), 'st', true, 'Benjamin Šeško');
+    for (const targetId of ['lb', 'lcb', 'manager'])
+      round = answer(round, targetId, false, 'Wrong');
     const revealed = reduceRound(
       round,
-      { type: 'reveal', answers: { stadium: team.stadium.displayName } },
+      { type: 'reveal', roundId: round.roundId, answers: { stadium: team.stadium.displayName } },
       targetIds,
     );
     expect(revealed.revealedAnswers.stadium).toBe(team.stadium.displayName);
     expect(revealed.answers.stadium).toBeUndefined();
     expect(scoreRound(revealed)).toBe(1);
-    expect(revealed.mistakes).toBe(0);
+    expect(revealed.mistakes).toBe(3);
   });
 
   it('should allow a perfect round and restart all state', () => {
@@ -135,7 +153,68 @@ describe('round rules', () => {
     expect(scoreRound(round)).toBe(13);
     expect(round.ended).toBe(true);
     expect(round.mistakes).toBe(0);
-    expect(reduceRound(round, { type: 'restart' }, targetIds)).toEqual(createRound());
+    expect(reduceRound(round, { type: 'restart' }, targetIds)).toEqual(createRound(1));
+  });
+
+  it('should resolve a pending guess for its target when another target is selected', () => {
+    const selected = reduceRound(createRound(), { type: 'select', targetId: 'st' }, targetIds);
+    const changedSelection = reduceRound(selected, { type: 'select', targetId: 'lw' }, targetIds);
+    const resolved = reduceRound(
+      changedSelection,
+      {
+        type: 'resolve',
+        roundId: selected.roundId,
+        targetId: 'st',
+        correct: true,
+        answerName: 'Benjamin Šeško',
+      },
+      targetIds,
+    );
+
+    expect(resolved.answers.st).toBe('correct');
+    expect(resolved.selectedId).toBe('lw');
+  });
+
+  it('should ignore a pending guess from before a restart', () => {
+    const selected = reduceRound(createRound(), { type: 'select', targetId: 'st' }, targetIds);
+    const restarted = reduceRound(selected, { type: 'restart' }, targetIds);
+    const nextRound = reduceRound(restarted, { type: 'select', targetId: 'st' }, targetIds);
+    const staleResult = reduceRound(
+      nextRound,
+      {
+        type: 'resolve',
+        roundId: selected.roundId,
+        targetId: 'st',
+        correct: true,
+        answerName: 'Benjamin Šeško',
+      },
+      targetIds,
+    );
+
+    expect(staleResult).toBe(nextRound);
+    expect(staleResult.answers.st).toBeUndefined();
+  });
+
+  it('should ignore an old reveal and reject reveals during an active round', () => {
+    const active = createRound();
+    const activeReveal = reduceRound(
+      active,
+      { type: 'reveal', roundId: active.roundId, answers: { stadium: team.stadium.displayName } },
+      targetIds,
+    );
+    let ended = active;
+    for (const targetId of ['lb', 'lcb', 'manager'])
+      ended = answer(ended, targetId, false, 'Wrong');
+    const restarted = reduceRound(ended, { type: 'restart' }, targetIds);
+    const staleReveal = reduceRound(
+      restarted,
+      { type: 'reveal', roundId: ended.roundId, answers: { stadium: team.stadium.displayName } },
+      targetIds,
+    );
+
+    expect(activeReveal).toBe(active);
+    expect(staleReveal).toBe(restarted);
+    expect(staleReveal.revealedAnswers).toEqual({});
   });
 });
 

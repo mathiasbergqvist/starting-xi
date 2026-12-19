@@ -61,6 +61,7 @@ export function AnswerPanel({ team, round, dispatch, className }: AnswerPanelPro
       }
       dispatch({
         type: 'resolve',
+        roundId: round.roundId,
         targetId,
         correct: result.correct,
         answerName: result.answerName,

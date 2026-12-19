@@ -19,7 +19,13 @@ describe('ResultsCard', () => {
       round = reduceRound(round, { type: 'select', targetId: slot.id }, targetIds);
       round = reduceRound(
         round,
-        { type: 'resolve', targetId: slot.id, correct: false, answerName: 'Player' },
+        {
+          type: 'resolve',
+          roundId: round.roundId,
+          targetId: slot.id,
+          correct: false,
+          answerName: 'Player',
+        },
         targetIds,
       );
     }
