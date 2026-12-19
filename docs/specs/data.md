@@ -6,6 +6,8 @@ Status: current fixture contract and planned requirements for [milestones 4 and 
 
 [teams.ts](../../starting-xi/src/data/teams.ts) defines `Player`, `LineupSlot` and `TeamQuiz`, and contains Manchester United's reviewed fixture. The review date is 25 November 2026. Preserve that date until the underlying facts and selection have actually been reviewed again.
 
+Planned team-level data: each team quiz will also carry its manager and home stadium, separate from player records and lineup slots. Record source and review metadata and accepted answer forms for both. Stadium naming can change or have sponsored and common variants; define an explicit alias policy before using it as a quiz target.
+
 The current first-team selection assumes everyone is fit. Shirt numbers and nationalities are clues, and position coordinates produce a schematic formation rather than live tracking data. Nationality represents the sporting nationality used for the clue, not the player's birthplace.
 
 ## Lineup integrity

@@ -10,6 +10,17 @@ Starting XI is a football/soccer lineup quiz. Players choose a club, inspect ele
 
 The first club is Manchester United's men's first team. The quiz represents a curated strongest XI from the reviewed squad, assuming everyone is fit. It is an editorial selection with a visible review date and source links.
 
+## Planned team-level quiz targets
+
+Each team's quiz will include its manager and home stadium in addition to the eleven player targets. They are team-level targets, not lineup positions. This is a confirmed product direction; the implementation is not part of the current eleven-player game.
+
+Decide these rules in Milestone 2 before implementation:
+
+- What clues and answer interface identify the manager and stadium.
+- Which names and aliases are accepted, including alternate or sponsored stadium names.
+- Whether correct answers add points, consume mistakes when wrong, and affect round completion.
+- How manager and stadium results appear in review and final results.
+
 ## Round rules
 
 | ID | Requirement |

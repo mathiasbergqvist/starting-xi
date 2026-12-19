@@ -1,6 +1,6 @@
 # Starting XI project plan
 
-Updated: 8 December 2026
+Updated: 19 December 2026
 
 Build a dependable, independently owned football quiz in small, working releases. Keep the existing game playable throughout the work. Complete the delivery foundation before expanding the data and features.
 
@@ -11,6 +11,7 @@ Build a dependable, independently owned football quiz in small, working releases
 - Preserve the bright design, pitch layout and existing rules: a curated all-fit XI, position-specific guesses, bounded spelling tolerance, three shared mistakes, and revealed/locked positions after wrong guesses.
 - Count only correctly guessed players. Distinguish missed and unattempted players in results.
 - Keep costs small and predictable. Choose paid services only when their value and cost are understood.
+- Include each team's manager and home stadium in its quiz alongside the eleven player targets. Their round rules and presentation remain open for Milestone 2.
 
 ## Verified baseline
 
@@ -54,6 +55,7 @@ Status: proposed after milestone 1.
 - [ ] Record the framework decision. Recommended direction: Next.js App Router, given the planned server features and interest in React Server Components. Retaining Vite with a small API remains an alternative until this decision is made.
 - [ ] Introduce the chosen server structure using the existing fixture data. Reuse the quiz engine, matching logic and visual design.
 - [ ] Separate data access from UI components, and define the public clue data separately from answer records.
+- [ ] Extend the quiz domain to represent a team's manager and home stadium alongside its eleven player positions. Decide their answer presentation, accepted names, scoring, mistake cost and effect on round completion before implementing them.
 - [ ] Define the server endpoints needed for data retrieval and future authoritative round validation. API credentials and complete answer records must remain server-side when that validation is introduced.
 
 Done when: the application works locally in the chosen architecture, all checks pass, and the client/server responsibilities are documented. Football API access is not a prerequisite for this milestone.
@@ -75,6 +77,7 @@ Status: after milestone 3.
 
 - [ ] Evaluate providers against current squad coverage, required fields, freshness, usage limits, cost and permitted data/asset use. Verify access with sample responses before committing to a provider.
 - [ ] Implement a server-side provider adapter and validate incoming player IDs, names, shirt numbers, positions and nationalities.
+- [ ] Add sourced, reviewed manager and home stadium records to the Manchester United team data, with accepted answer forms and review metadata.
 - [ ] Keep the all-fit strongest-XI selection curated. Use API facts to support that selection and document any manual overrides.
 - [ ] Cache reviewed lineup snapshots with a revision ID, source and review/fetch date. A round keeps the same snapshot until it finishes.
 - [ ] Define refresh frequency, request limits, timeouts and last-known-good behavior. Refresh player data independently of individual guesses.
@@ -88,9 +91,10 @@ Status: after milestone 4.
 
 - [ ] Generalize team selection, routing, nationality display and formations so they are driven by team data.
 - [ ] Add a small initial batch of clubs; proposed target: at least three teams in total and two formations.
+- [ ] Include each team's manager and home stadium as quiz targets, with source and accepted-answer metadata.
 - [ ] Verify each XI, accepted names, shirt numbers, nationalities and pitch placement. Cover duplicate surnames and other matching edge cases.
 
-Done when: each available team has a complete reviewed lineup and plays a full round without team-specific UI code.
+Done when: each available team has a complete reviewed lineup, manager and home stadium, and supports a full quiz without team-specific UI code.
 
 ## Milestone 6 — Persisted results and optional leaderboard
 
@@ -123,6 +127,7 @@ Done when: results survive reloads and deployments, rankings follow the document
 | Hosting account/project | Personal Vercel account | Milestone 3 |
 | Football data provider | Evaluate sample coverage before choosing | Milestone 4 |
 | Additional clubs | Choose a small first batch | Milestone 5 |
+| Manager and stadium quiz rules | Include both as additional team-level quiz targets; decide clues, answer matching, scoring, mistake cost and round completion | Milestone 2 |
 | Scoreboard scope and identity | Optional; decide later | Milestone 6 |
 
 ## Implementation references
