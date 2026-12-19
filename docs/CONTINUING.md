@@ -19,7 +19,7 @@ git status --short --untracked-files=all
 
 ## On the personal Mac
 
-Install Git and Node.js `24.23.0` LTS. The repository pins this in `.nvmrc`; use npm `12.2.3`, which is pinned in the application `package.json` and CI workflow. npm 12 is installed explicitly because Node 24.23.0 bundles an earlier npm 11 release.
+Install Git and Node.js `26.15.1` LTS. The repository pins this in `.nvmrc`; use npm `12.2.3`, which is pinned in the application `package.json` and CI workflow. npm 12 is installed explicitly because Node 26.15.1 bundles npm `11.21.3`.
 
 Clone the entire personal repository:
 
@@ -28,7 +28,7 @@ git clone https://github.com/mathiasbergqvist/starting-xi.git
 cd starting-xi
 git remote -v
 cd starting-xi
-nvm use 24.23.0
+nvm use 26.15.1
 node --version
 npm --version
 npm install --global npm@12.2.3

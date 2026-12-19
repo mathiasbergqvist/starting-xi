@@ -26,9 +26,9 @@ Next.js App Router and the manager/stadium quiz rules were selected for mileston
 
 ## Commands
 
-Use Node.js `24.23.0` and npm `12.2.3`. Run inside `starting-xi/`:
+Use Node.js `26.15.1` and npm `12.2.3`. Run inside `starting-xi/`:
 
-Select Node `24.23.0` with your version manager first (`nvm use 24.23.0` when using nvm).
+Select Node `26.15.1` with your version manager first (`nvm use 26.15.1` when using nvm).
 
 ```sh
 npm ci

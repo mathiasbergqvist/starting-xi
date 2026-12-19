@@ -16,7 +16,7 @@ The `private: true` field in `starting-xi/package.json` prevents npm package pub
 
 ## Pinned toolchain and verification commands
 
-Use Node.js `24.23.0` LTS (pinned by the root `.nvmrc`) and npm `12.2.3` (pinned in `starting-xi/package.json` and installed explicitly in CI). Node 24.23.0 bundles npm 11; CI upgrades npm from public npm before checking the exact version. Both `.npmrc` files select `https://registry.npmjs.org/`. The prior `legacy-peer-deps=true` workaround was removed after testing the lockfile with npm 12.
+Use Node.js `26.15.1` LTS (pinned by the root `.nvmrc`) and npm `12.2.3` (pinned in `starting-xi/package.json` and installed explicitly in CI). Node 26.15.1 bundles npm 11.21.3; CI upgrades npm from public npm before checking the exact version. Both `.npmrc` files select `https://registry.npmjs.org/`. The prior `legacy-peer-deps=true` workaround was removed after testing the lockfile with npm 12.
 
 The app's formatting, lint, type-check, unit-test, browser-test and build commands are:
 

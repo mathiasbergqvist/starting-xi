@@ -26,7 +26,7 @@ jobs:
         run: npm install --global npm@12.2.3
       - name: Verify pinned runtime and package manager
         run: |
-          test "$(node --version)" = "v24.23.0"
+          test "$(node --version)" = "v26.15.1"
           test "$(npm --version)" = "12.2.3"
       - run: npm ci
       - name: Audit npm dependencies

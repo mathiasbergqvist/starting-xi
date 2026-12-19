@@ -20,7 +20,7 @@ npm ci
 npm run dev
 ```
 
-Use Node.js `24.23.0` and npm `12.2.3` (the repository pins them in `.nvmrc` and `starting-xi/package.json`). If you use nvm, select the version with `nvm use 24.23.0`. Open the URL Next.js prints. `npm run lint` checks Next.js, React Hooks, accessibility and security rules. `npm test` checks game rules and name matching; `npm run test:e2e` runs the desktop and mobile Chromium flows; `npm run build` type-checks and creates the production app in `.next/`.
+Use Node.js `26.15.1` and npm `12.2.3` (the repository pins them in `.nvmrc` and `starting-xi/package.json`). If you use nvm, select the version with `nvm use 26.15.1`. Open the URL Next.js prints. `npm run lint` checks Next.js, React Hooks, accessibility and security rules. `npm test` checks game rules and name matching; `npm run test:e2e` runs the desktop and mobile Chromium flows; `npm run build` type-checks and creates the production app in `.next/`.
 
 ## Independent dependency installation
 
@@ -30,7 +30,7 @@ For a reproducible installation and verification:
 
 ```sh
 cd starting-xi
-node --version # v24.23.0
+node --version # v26.15.1
 npm install --global npm@12.2.3
 npm --version # 12.2.3
 npm ci

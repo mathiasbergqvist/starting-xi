@@ -50,12 +50,13 @@ Done when: a clean checkout passes CI, the quality check is required for changes
 
 ## Milestone 2 — Framework and server foundation
 
-Status: complete (local implementation and verification, 19 December 2026).
+Status: implementation and local verification complete (19 December 2026); the updated Node.js 26.15.1 pin still needs CI verification.
 
 - [x] Record the framework decision: Next.js App Router, selected by the owner on 19 December 2026.
 - [x] Introduce the chosen server structure using the existing fixture data. Reuse the matching logic and visual design; keep the quiz reducer independent from data and networking.
 - [x] Separate data access from UI components and define public clue data separately from answer records. Unit tests verify the public fixture omits canonical answers.
 - [x] Extend the quiz domain to include manager and home-stadium targets. The owner confirmed one guess each, one point each when correct, the shared three-mistake budget, and a 13-target completion condition.
+- [ ] Verify the Node.js 26.15.1 and npm 12.2.3 runtime pins in GitHub Actions before marking the toolchain update complete.
 - [x] Define and verify the public-data, guess-check and final-answer routes. Document the future authoritative round API. Current route responses are for casual play and do not provide competitive score integrity.
 
 Done: the application works locally in the chosen architecture, all checks pass, and client/server responsibilities are documented. Football API access is not a prerequisite for this milestone. The initial page and client bundle were checked to confirm they contain no canonical player, manager or stadium answers. GitHub CI has not yet run for this feature branch.
