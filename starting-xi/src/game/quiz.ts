@@ -1,24 +1,27 @@
-import { getPlayer } from '../data/teams';
-import type { TeamQuiz } from '../data/teams';
-import { matchesPlayer, normalizeName } from './matching';
-
 export const MAX_MISTAKES = 3;
 export type AnswerStatus = 'correct' | 'missed';
+
 export interface Round {
   selectedId: string | null;
   answers: Record<string, AnswerStatus>;
+  revealedAnswers: Record<string, string>;
   mistakes: number;
   ended: boolean;
   endReason: 'completed' | 'mistakes' | null;
-  feedback: { kind: 'correct' | 'missed'; slotId: string } | null;
+  feedback: { kind: AnswerStatus; targetId: string; answerName: string } | null;
 }
+
 export type RoundAction =
-  { type: 'select'; slotId: string } | { type: 'guess'; value: string } | { type: 'restart' };
+  | { type: 'select'; targetId: string }
+  | { type: 'resolve'; targetId: string; correct: boolean; answerName: string }
+  | { type: 'reveal'; answers: Record<string, string> }
+  | { type: 'restart' };
 
 export function createRound(): Round {
   return {
     selectedId: null,
     answers: {},
+    revealedAnswers: {},
     mistakes: 0,
     ended: false,
     endReason: null,
@@ -26,34 +29,41 @@ export function createRound(): Round {
   };
 }
 
-export function reduceRound(team: TeamQuiz, state: Round, action: RoundAction): Round {
+export function reduceRound(
+  state: Round,
+  action: RoundAction,
+  targetIds: readonly string[],
+): Round {
   if (action.type === 'restart') return createRound();
+  if (action.type === 'reveal') {
+    return { ...state, revealedAnswers: { ...state.revealedAnswers, ...action.answers } };
+  }
   if (action.type === 'select') {
-    if (!team.lineup.some((slot) => slot.id === action.slotId)) return state;
-    return { ...state, selectedId: action.slotId, feedback: null };
+    if (!targetIds.includes(action.targetId)) return state;
+    return { ...state, selectedId: action.targetId, feedback: null };
   }
   if (
     state.ended ||
     !state.selectedId ||
-    state.answers[state.selectedId] ||
-    !normalizeName(action.value)
+    action.targetId !== state.selectedId ||
+    state.answers[action.targetId]
   )
     return state;
-  const slot = team.lineup.find((item) => item.id === state.selectedId);
-  if (!slot) return state;
-  const correct = matchesPlayer(action.value, getPlayer(team, slot), team.players);
-  const kind: AnswerStatus = correct ? 'correct' : 'missed';
-  const answers = { ...state.answers, [slot.id]: kind };
-  const mistakes = state.mistakes + (correct ? 0 : 1);
+
+  const kind: AnswerStatus = action.correct ? 'correct' : 'missed';
+  const answers = { ...state.answers, [action.targetId]: kind };
+  const revealedAnswers = { ...state.revealedAnswers, [action.targetId]: action.answerName };
+  const mistakes = state.mistakes + (action.correct ? 0 : 1);
   const exhausted = mistakes >= MAX_MISTAKES;
-  const completed = Object.keys(answers).length === team.lineup.length;
+  const completed = Object.keys(answers).length === targetIds.length;
   return {
     ...state,
     answers,
+    revealedAnswers,
     mistakes,
     ended: exhausted || completed,
     endReason: exhausted ? 'mistakes' : completed ? 'completed' : null,
-    feedback: { kind, slotId: slot.id },
+    feedback: { kind, targetId: action.targetId, answerName: action.answerName },
   };
 }
 
