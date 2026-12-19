@@ -27,7 +27,7 @@ export function TeamTargets({ targets, round, onSelect }: TeamTargetsProps) {
               )}
               onClick={() => onSelect(target.id)}
               aria-pressed={selected}
-              aria-label={`${target.label}${status ? `, ${round.revealedAnswers[target.id]}, ${status}` : ', not answered'}`}
+              aria-label={`${target.label}${status || round.ended ? `, ${round.revealedAnswers[target.id] ?? 'Answer unavailable'}, ${status ?? 'unattempted'}` : ', not answered'}`}
             >
               <span className={localClass(componentStyles, 'target-copy')}>
                 <span className={localClass(componentStyles, 'target-kind')}>
@@ -36,7 +36,9 @@ export function TeamTargets({ targets, round, onSelect }: TeamTargetsProps) {
                 <strong>{target.label}</strong>
               </span>
               <span className={localClass(componentStyles, 'target-answer')}>
-                {status ? round.revealedAnswers[target.id] : 'Name it'}
+                {status || round.ended
+                  ? (round.revealedAnswers[target.id] ?? 'Answer unavailable')
+                  : 'Name it'}
               </span>
             </button>
           );
