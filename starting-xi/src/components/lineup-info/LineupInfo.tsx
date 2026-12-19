@@ -1,4 +1,4 @@
-import { manchesterUnited as team } from '../../data/teams';
+import type { PublicTeamQuiz } from '../../data/teams';
 import { Icon } from '../visuals';
 
 import componentStyles from './LineupInfo.module.css';
@@ -6,14 +6,13 @@ import sharedStyles from '../../styles/shared.module.css';
 import { localClass } from '../../styles/localClass';
 
 const styles = { ...sharedStyles, ...componentStyles };
-const reviewedDate = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-}).format(new Date(`${team.reviewedAt}T12:00:00Z`));
-
-export function LineupInfo({ className }: { className?: string }) {
+export function LineupInfo({ team, className }: { team: PublicTeamQuiz; className?: string }) {
+  const reviewedDate = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${team.reviewedAt}T12:00:00Z`));
   return (
     <details className={`${localClass(styles, 'lineup-info')} ${className ?? ''}`}>
       <summary>

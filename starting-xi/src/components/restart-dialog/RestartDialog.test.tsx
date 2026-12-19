@@ -26,7 +26,7 @@ describe('RestartDialog', () => {
     render(<RestartDialog onClose={onClose} onRestart={onRestart} />);
 
     expect(screen.getByRole('dialog', { name: 'Start a fresh round?' })).toBeTruthy();
-    expect(screen.getByText(/current score will reset/)).toBeTruthy();
+    expect(screen.getByText(/thirteen quiz targets will be hidden again/)).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Restart round' }));
 
     expect(onRestart).toHaveBeenCalledOnce();

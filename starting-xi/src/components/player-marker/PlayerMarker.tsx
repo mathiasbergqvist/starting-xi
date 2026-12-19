@@ -1,5 +1,4 @@
-import { getPlayer, manchesterUnited as team } from '../../data/teams';
-import type { LineupSlot } from '../../data/teams';
+import type { PublicLineupTarget } from '../../data/teams';
 import type { Round } from '../../game/quiz';
 import { Flag, Icon, Shirt } from '../visuals';
 
@@ -9,14 +8,14 @@ import { localClass } from '../../styles/localClass';
 
 const styles = { ...sharedStyles, ...componentStyles };
 type PlayerMarkerProps = {
-  slot: LineupSlot;
+  slot: PublicLineupTarget;
   round: Round;
   onSelect: (id: string) => void;
 };
 
 export function PlayerMarker({ slot, round, onSelect }: PlayerMarkerProps) {
-  const player = getPlayer(team, slot);
   const status = round.answers[slot.id];
+  const answerName = round.revealedAnswers[slot.id];
   const revealed = Boolean(status) || round.ended;
   const selected = round.selectedId === slot.id;
   const finalStatus = status || (round.ended ? 'unattempted' : 'hidden');
@@ -27,7 +26,7 @@ export function PlayerMarker({ slot, round, onSelect }: PlayerMarkerProps) {
       style={{ left: `${slot.x}%`, top: `${slot.y}%` }}
       onClick={() => onSelect(slot.id)}
       aria-pressed={selected}
-      aria-label={`${slot.roleName}, number ${slot.number}, ${player.nationality}${revealed ? `, ${player.name}, ${finalStatus}` : ', not guessed'}`}
+      aria-label={`${slot.roleName}, number ${slot.number}, ${slot.nationality}${revealed ? `${answerName ? `, ${answerName}` : ''}, ${finalStatus}` : ', not guessed'}`}
     >
       <span className={localClass(styles, 'shirt-wrap')}>
         <Shirt number={slot.number} goalkeeper={slot.role === 'GK'} />
@@ -39,7 +38,7 @@ export function PlayerMarker({ slot, round, onSelect }: PlayerMarkerProps) {
       </span>
       <span className={localClass(styles, 'marker-name')}>
         {revealed ? (
-          player.shortName
+          (answerName ?? 'Answer unavailable')
         ) : (
           <span className={localClass(styles, 'hidden-name')} aria-hidden="true">
             ? ? ?
@@ -48,7 +47,7 @@ export function PlayerMarker({ slot, round, onSelect }: PlayerMarkerProps) {
       </span>
       <span className={localClass(styles, 'marker-clues')}>
         <strong>{slot.role}</strong>
-        <Flag country={player.country} label={player.nationality} />
+        <Flag country={slot.country} label={slot.nationality} />
       </span>
     </button>
   );

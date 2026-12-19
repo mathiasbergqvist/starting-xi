@@ -1,0 +1,77 @@
+.team-targets {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.team-targets h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.target-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.target-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.target-button:focus-visible {
+  outline: 3px solid #6b9b80;
+  outline-offset: 2px;
+}
+
+.target-button.selected {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgb(33 78 61 / 12%);
+}
+
+.target-button.correct {
+  border-color: #b7d9bb;
+  background: #f3faf2;
+}
+
+.target-button.missed {
+  border-color: #efc0c4;
+  background: #fff5f5;
+}
+
+.target-copy {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.target-kind {
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.target-copy strong {
+  font-size: 0.9rem;
+}
+
+.target-answer {
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: right;
+}

@@ -1,7 +1,6 @@
 import { MAX_MISTAKES } from '../../game/quiz';
 import type { Round } from '../../game/quiz';
 import { Icon } from '../visuals';
-import { manchesterUnited as team } from '../../data/teams';
 
 import componentStyles from './RoundStatus.module.css';
 import sharedStyles from '../../styles/shared.module.css';
@@ -11,6 +10,7 @@ const styles = { ...sharedStyles, ...componentStyles };
 type RoundStatusProps = {
   round: Round;
   resolved: number;
+  targetIds: string[];
 };
 
 function Mistakes({ mistakes }: { mistakes: number }) {
@@ -34,7 +34,7 @@ function Mistakes({ mistakes }: { mistakes: number }) {
   );
 }
 
-export function RoundStatus({ round, resolved }: RoundStatusProps) {
+export function RoundStatus({ round, resolved, targetIds }: RoundStatusProps) {
   return (
     <div className={localClass(styles, 'round-status')}>
       <span className={localClass(styles, 'eyebrow muted round-status-label')}>
@@ -44,18 +44,18 @@ export function RoundStatus({ round, resolved }: RoundStatusProps) {
       <div
         className={localClass(styles, 'progress-track')}
         role="progressbar"
-        aria-label="Positions resolved"
+        aria-label="Quiz targets resolved"
         aria-valuemin={0}
-        aria-valuemax={team.lineup.length}
+        aria-valuemax={targetIds.length}
         aria-valuenow={resolved}
       >
-        {team.lineup.map((slot) => (
-          <span key={slot.id} className={localClass(styles, round.answers[slot.id] || '')} />
+        {targetIds.map((targetId) => (
+          <span key={targetId} className={localClass(styles, round.answers[targetId] || '')} />
         ))}
       </div>
       <div className={localClass(styles, 'progress-caption')}>
         <span>
-          {resolved} of {team.lineup.length} positions resolved
+          {resolved} of {targetIds.length} targets resolved
         </span>
         <span>{round.ended ? 'Full time' : 'No timer'}</span>
       </div>
