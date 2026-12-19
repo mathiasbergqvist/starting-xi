@@ -38,7 +38,7 @@ export function AnswerPanel({ team, round, dispatch, className }: AnswerPanelPro
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!targetId || submitting) return;
+    if (!targetId || submitting || !/[a-z]/.test(guess.normalize('NFD').toLowerCase())) return;
     setSubmitting(true);
     setSubmitError('');
     try {
