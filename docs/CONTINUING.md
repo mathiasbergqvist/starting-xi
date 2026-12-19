@@ -6,7 +6,7 @@ This guide transfers the project context with the code. Start with the [project 
 
 The full workspace is in the public personal repository `mathiasbergqvist/starting-xi`. Include the root docs, `AGENTS.md`, `.gitignore`, both `.npmrc` files and the application lockfile. Keep generated dependencies, build output and local environment files out of the commit.
 
-Git was initialized at the workspace root on `main`; the initial commit `23676bf` and its push were verified on 8 December 2026. The current checkout uses the personal SSH remote `git@github.com:mathiasbergqvist/starting-xi.git`, and `origin/main` resolves to `3edc356`. This milestone's feature branch is `milestone-1`.
+Git was initialized at the workspace root. The `v0.1.0` baseline tag and its push were verified against `main` commit `b99a5c9`. The personal SSH remote is `git@github.com:mathiasbergqvist/starting-xi.git`. Milestone 2 work is on `codex/milestone-2-foundation`; inspect the local branch and commits before continuing or pushing.
 
 On the personal Mac, verify the existing commit-author identity and remote before making new commits:
 
@@ -28,6 +28,7 @@ git clone https://github.com/mathiasbergqvist/starting-xi.git
 cd starting-xi
 git remote -v
 cd starting-xi
+nvm use 24.23.0
 node --version
 npm --version
 npm install --global npm@12.2.3
@@ -45,26 +46,24 @@ npm run build
 npm run dev
 ```
 
-The registry should be `https://registry.npmjs.org/`. Open the local URL printed by Vite. Try a correct guess, a wrong guess, the three-mistake cutoff and restarting. The current version needs no environment file or football API key. Google Fonts load when available; the interface has system-font fallbacks.
+The registry should be `https://registry.npmjs.org/`. Open the local URL printed by Next.js. Try correct player, manager and stadium guesses, a wrong guess, the three-mistake cutoff and restarting. The current version needs no environment file or football API key. Google Fonts load when available; the interface has system-font fallbacks.
 
-The nine domain tests, dependency checks, formatting, lint, type-check, build, and desktop/mobile Chromium browser tests were verified locally on 8 December 2026. CI still needs its first GitHub run after the workflow is pushed.
+The Milestone 1 quality workflow and GitHub required status check passed. Milestone 2 passed its clean install, quality checks, desktop/mobile browser suite and production build locally on 19 December 2026. Its GitHub CI run remains pending a pull request.
 
 ## Resume milestone 1
 
-Milestone 1's implementation is complete locally. Verify the feature branch and personal GitHub authentication, push the branch, open a pull request, and inspect its first CI run. The first remote run and required branch-protection check remain unverified.
-
-Next.js remains proposed for milestone 2. Vercel, the football API and persistence are later milestones. Resume from the actual repository state rather than treating them as already configured.
+Milestone 1 is complete and tagged `v0.1.0`. Milestone 2 selected Next.js App Router and the 13-target rules, implemented the server foundation and passed local verification. Open a pull request to run GitHub CI. Vercel, a live football API and persistence are later milestones. Resume from the actual repository state rather than treating them as already configured.
 
 ## Starter prompt for a fresh coding chat
 
-> Read AGENTS.md, README.md, PROJECT_PLAN.md and docs/specs/README.md, then the delivery spec. This is my independent personal football quiz project in the public starting-xi repository. Inspect the working tree, Git remote and existing workflows to establish what is already complete. Continue milestone 1: a portable development setup and GitHub Actions quality checks, preserving the existing game rules and public-npm independence. Keep proposed architecture/provider/scoreboard decisions marked open, and update the plan with verified progress. The application is in starting-xi/ and the repository root contains required configuration and docs.
+> Read AGENTS.md, README.md, PROJECT_PLAN.md and docs/specs/README.md, then the relevant product, architecture and data specs. Inspect the working tree, Git remote and workflows. Continue Milestone 2 on the existing feature branch: Next.js App Router is selected, and each team quiz includes 11 players, the manager and home stadium. Preserve the visual design, public-npm independence and documented scoring rules. Keep live provider, hosting and scoreboard decisions open. Verify every completion item and update docs with evidence. The application is in starting-xi/ and root config/docs are required.
 
 ## Decisions carried forward
 
 - Public personal repository named `starting-xi`.
 - Bright sports design; curated strongest XI assuming everyone is fit.
-- Click a position and type a name, with bounded typo tolerance.
-- Three shared mistakes; a wrong answer reveals and locks that position.
+- Select a player, manager or stadium and type a name, with bounded typo tolerance.
+- Thirteen targets share three mistakes; a wrong answer reveals and locks that target.
 - All external accounts and credentials must be personal to this project.
-- Next.js is recommended but unselected; API provider and scoreboard details are undecided.
+- Next.js App Router is selected; API provider and scoreboard details are undecided.
 - A repository license has not yet been selected.

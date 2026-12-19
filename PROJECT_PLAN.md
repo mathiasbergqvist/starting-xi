@@ -8,7 +8,7 @@ Build a dependable, independently owned football quiz in small, working releases
 
 - This is a personal hobby project. Use personal GitHub, hosting, API and database accounts.
 - Dependencies must resolve from public npm. Company registries, credentials, caches and workspace services must not be required.
-- Preserve the bright design, pitch layout and existing rules: a curated all-fit XI, position-specific guesses, bounded spelling tolerance, three shared mistakes, and revealed/locked positions after wrong guesses.
+- Preserve the bright design, pitch layout and existing player rules: a curated all-fit XI, position-specific guesses, bounded spelling tolerance and three shared mistakes. The round now also has manager and home-stadium targets.
 - Count only correctly guessed players. Distinguish missed and unattempted players in results.
 - Keep costs small and predictable. Choose paid services only when their value and cost are understood.
 - Include each team's manager and home stadium in its quiz alongside the eleven player targets. Their round rules and presentation remain open for Milestone 2.
@@ -22,7 +22,7 @@ Build a dependable, independently owned football quiz in small, working releases
 - [x] Dependencies install from an empty public-npm cache with company configuration and credentials excluded.
 - [x] `npm run check:dependencies` checks package sources and integrity metadata.
 
-The current application is in `starting-xi/`. It uses React, TypeScript, Vite and Vitest. Dependency checks, unit tests and the production build last passed on 8 December 2026. Browser checks were performed for the first playable release. Later changes must pass their own checks.
+The current application is in `starting-xi/`. It uses Next.js App Router, React, TypeScript, CSS Modules and Vitest (with Vite as its test transformer). The Milestone 1 Vite baseline passed on 8 December 2026. Milestone 2 passed a clean install and all local quality checks on 19 December 2026; its GitHub CI run will follow when a pull request is opened.
 
 ## Specifications and handoff
 
@@ -50,15 +50,15 @@ Done when: a clean checkout passes CI, the quality check is required for changes
 
 ## Milestone 2 — Framework and server foundation
 
-Status: proposed after milestone 1.
+Status: complete (local implementation and verification, 19 December 2026).
 
-- [ ] Record the framework decision. Recommended direction: Next.js App Router, given the planned server features and interest in React Server Components. Retaining Vite with a small API remains an alternative until this decision is made.
-- [ ] Introduce the chosen server structure using the existing fixture data. Reuse the quiz engine, matching logic and visual design.
-- [ ] Separate data access from UI components, and define the public clue data separately from answer records.
-- [ ] Extend the quiz domain to represent a team's manager and home stadium alongside its eleven player positions. Decide their answer presentation, accepted names, scoring, mistake cost and effect on round completion before implementing them.
-- [ ] Define the server endpoints needed for data retrieval and future authoritative round validation. API credentials and complete answer records must remain server-side when that validation is introduced.
+- [x] Record the framework decision: Next.js App Router, selected by the owner on 19 December 2026.
+- [x] Introduce the chosen server structure using the existing fixture data. Reuse the matching logic and visual design; keep the quiz reducer independent from data and networking.
+- [x] Separate data access from UI components and define public clue data separately from answer records. Unit tests verify the public fixture omits canonical answers.
+- [x] Extend the quiz domain to include manager and home-stadium targets. The owner confirmed one guess each, one point each when correct, the shared three-mistake budget, and a 13-target completion condition.
+- [x] Define and verify the public-data, guess-check and final-answer routes. Document the future authoritative round API. Current route responses are for casual play and do not provide competitive score integrity.
 
-Done when: the application works locally in the chosen architecture, all checks pass, and the client/server responsibilities are documented. Football API access is not a prerequisite for this milestone.
+Done: the application works locally in the chosen architecture, all checks pass, and client/server responsibilities are documented. Football API access is not a prerequisite for this milestone. The initial page and client bundle were checked to confirm they contain no canonical player, manager or stadium answers. GitHub CI has not yet run for this feature branch.
 
 ## Milestone 3 — Vercel delivery
 
@@ -117,18 +117,18 @@ Done when: results survive reloads and deployments, rankings follow the document
 
 ## Open decisions
 
-| Decision | Current proposal | Needed before |
-| --- | --- | --- |
-| Personal GitHub owner/URL | `mathiasbergqvist` / `https://github.com/mathiasbergqvist/starting-xi.git` — origin and initial push verified | Confirmed |
-| Repository name | `starting-xi` — confirmed | Confirmed |
-| Repository visibility | Public — confirmed | Confirmed |
-| Repository license | Not selected | Choosing a license |
-| Server framework | Next.js App Router recommended; not yet selected | Milestone 2 |
-| Hosting account/project | Personal Vercel account | Milestone 3 |
-| Football data provider | Evaluate sample coverage before choosing | Milestone 4 |
-| Additional clubs | Choose a small first batch | Milestone 5 |
-| Manager and stadium quiz rules | Include both as additional team-level quiz targets; decide clues, answer matching, scoring, mistake cost and round completion | Milestone 2 |
-| Scoreboard scope and identity | Optional; decide later | Milestone 6 |
+| Decision                       | Current proposal                                                                                                                                                 | Needed before      |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Personal GitHub owner/URL      | `mathiasbergqvist` / `https://github.com/mathiasbergqvist/starting-xi.git` — origin and initial push verified                                                    | Confirmed          |
+| Repository name                | `starting-xi` — confirmed                                                                                                                                        | Confirmed          |
+| Repository visibility          | Public — confirmed                                                                                                                                               | Confirmed          |
+| Repository license             | Not selected                                                                                                                                                     | Choosing a license |
+| Server framework               | Next.js App Router — selected 19 December 2026                                                                                                                   | Resolved           |
+| Hosting account/project        | Personal Vercel account                                                                                                                                          | Milestone 3        |
+| Football data provider         | Evaluate sample coverage before choosing                                                                                                                         | Milestone 4        |
+| Additional clubs               | Choose a small first batch                                                                                                                                       | Milestone 5        |
+| Manager and stadium quiz rules | Two additional one-guess targets; each adds one point; wrong guesses use the shared three-mistake budget; rounds end at 13 resolved targets or the third mistake | Resolved           |
+| Scoreboard scope and identity  | Optional; decide later                                                                                                                                           | Milestone 6        |
 
 ## Implementation references
 

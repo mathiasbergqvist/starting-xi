@@ -1,25 +1,27 @@
 # Data specification
 
-Status: current fixture contract and planned requirements for [milestones 4 and 5](../../PROJECT_PLAN.md).
+Status: current fixture contract with player, manager and stadium records; provider requirements remain planned for [Milestones 4 and 5](../../PROJECT_PLAN.md).
 
 ## Current dataset
 
-[teams.ts](../../starting-xi/src/data/teams.ts) defines `Player`, `LineupSlot` and `TeamQuiz`, and contains Manchester United's reviewed fixture. The review date is 25 November 2026. Preserve that date until the underlying facts and selection have actually been reviewed again.
+[teams.ts](../../starting-xi/src/data/teams.ts) defines player, lineup, team-level answer and public clue types, and contains Manchester United's fixture. The curated XI review date is 25 November 2026. Preserve that date until the underlying facts and selection have actually been reviewed again.
 
-Planned team-level data: each team quiz will also carry its manager and home stadium, separate from player records and lineup slots. Record source and review metadata and accepted answer forms for both. Stadium naming can change or have sponsored and common variants; define an explicit alias policy before using it as a quiz target.
+The fixture also contains the current head coach, Mauricio Pochettino, and home stadium, Old Trafford. Each record is separate from player and lineup data and includes accepted forms, a source and a review date of 19 December 2026. The head-coach record is checked against the [official club update](https://www.manutd.com/en/news/mauricio-pochettino-press-conference-after-crystal-palace-13-dec-2026); the stadium record is checked against the [official visiting supporters guide](https://www.manutd.com/en/club/visit-old-trafford/visiting-supporters-guide). Add alternate or sponsored stadium names only as reviewed aliases.
+
+`toPublicTeam` removes player IDs, player names and aliases from the page/API clue model. Complete answer records are consumed by the server data service. Current answer routes reveal a checked answer or requested final-review answers, so this is not protection against direct API enumeration.
 
 The current first-team selection assumes everyone is fit. Shirt numbers and nationalities are clues, and position coordinates produce a schematic formation rather than live tracking data. Nationality represents the sporting nationality used for the clue, not the player's birthplace.
 
 ## Lineup integrity
 
-| ID | Requirement |
-| --- | --- |
-| DATA-01 | A published quiz has eleven uniquely identified slots and eleven distinct players. |
-| DATA-02 | Each slot resolves to a player with a display name, nationality, country identifier and explicit accepted aliases. |
-| DATA-03 | Shirt numbers are positive integers and unique within that XI. Store them with the lineup rather than treating them as permanent player identity. |
+| ID      | Requirement                                                                                                                                                    |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DATA-01 | A published quiz has eleven uniquely identified slots and eleven distinct players, plus one manager and one home-stadium answer record.                        |
+| DATA-02 | Each slot resolves to a player with a display name, nationality, country identifier and explicit accepted aliases.                                             |
+| DATA-03 | Shirt numbers are positive integers and unique within that XI. Store them with the lineup rather than treating them as permanent player identity.              |
 | DATA-04 | Each slot has a role, human-readable role name, and valid percentage coordinates inside the pitch. Verify that markers remain usable for the chosen formation. |
-| DATA-05 | Store source links, a review date and a clear statement that the all-fit XI is curated. |
-| DATA-06 | Support every country's displayed clue for a newly added team. The initial country-code union and SVG flags cover only the current fixture's countries. |
+| DATA-05 | Store source links, a review date and a clear statement that the all-fit XI is curated.                                                                        |
+| DATA-06 | Support every country's displayed clue for a newly added team. The initial country-code union and SVG flags cover only the current fixture's countries.        |
 
 The existing integrity test covers part of this contract. Expand validation with the importer and additional teams.
 
