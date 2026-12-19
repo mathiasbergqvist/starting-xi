@@ -29,6 +29,8 @@ jobs:
           test "$(node --version)" = "v24.23.0"
           test "$(npm --version)" = "12.2.3"
       - run: npm ci
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
       - run: npm run check:dependencies
       - run: npm run format:check
       - run: npm run lint
